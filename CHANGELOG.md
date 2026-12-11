@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - [07-brand-alignment] Unused `lib/quarter.ts` (the availability-quarter text it fed is gone)
 
+### Fixed
+- [09-audit-fixes] Page content keeps 16px side margins on phones and 24px from 768px up, instead of touching the viewport edge between 1024px and 1328px
+- [09-audit-fixes] Mobile menu: 44×44 toggle, panel spans the full width, and the menu closes when a link is chosen or Escape is pressed
+- [09-audit-fixes] Missing files under `/assets/` return 404 instead of `index.html` with a one-year immutable cache
+- [09-audit-fixes] Smooth scrolling is off for visitors who prefer reduced motion
+- [09-audit-fixes] Button links lose the text underline, project-card chips size to their text, footer links are 24px targets and GitHub/LinkedIn open in a new tab
+
 ## [0.4.0] - 2026-07-29
 
 ### Added

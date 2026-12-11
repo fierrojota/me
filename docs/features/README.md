@@ -8,3 +8,4 @@ A catalog of all shipped features and what they enable.
 | [Design System](03-design-system.md) | Provides the visual foundation and reusable building blocks (buttons, cards, nav, etc.) every future page will use, plus English/Spanish language groundwork | 2026-07-24 |
 | [Design Polish](04-design-polish.md) | Rebuilds the homepage with real project data, full-screen navigation, bilingual support, and a working contact section | 2026-07-29 |
 | [Brand alignment](07-brand-alignment.md) | Makes the site Spanish only, states the author's positioning, and links the YouTube channel | 2026-10-09 |
+| [Audit fixes](09-audit-fixes.md) | Fixes screen-edge margins, the phone menu, reduced-motion scrolling and stale cached files found in a site audit | 2026-12-11 |

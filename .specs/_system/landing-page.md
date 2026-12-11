@@ -2,7 +2,7 @@
 
 > Source of truth for the current behavior of this domain.
 > Auto-updated by `/j-flow-finish`. Do not edit manually outside of a finish run.
-> Last updated: 2026-10-09 by feature `07-brand-alignment`
+> Last updated: 2026-12-11 by feature `09-audit-fixes`
 
 ## Behaviors
 
@@ -22,10 +22,10 @@
 - All header links/buttons are keyboard-navigable with visible focus
 - Header stays fixed to the top of the viewport while the page scrolls
 - `00_INIT` scrolls to the Hero section, `01_ABOUT` scrolls to the Builder section, `02_SYSTEMS` scrolls to the Featured Systems section, `03_CONNECT` scrolls to the Connect section
-- Nav-link scrolling animates smoothly, and the scrolled-to section's content is never obscured under the fixed header
+- Nav-link scrolling animates smoothly (only without a reduced-motion preference — 09-audit-fixes AC-6), and the scrolled-to section's content is never obscured under the fixed header
 - The header's content spans the full viewport width (not clamped to the page's `container-max` width) with page-margin side padding, matching the mockup's edge-to-edge header
 - Nav links render horizontally centered on that full header width (between the brand mark and the right edge; the language toggle was removed in 07-brand-alignment), independent of viewport size
-- Below the tablet breakpoint, the nav links collapse behind a hamburger/menu toggle — same nav content (`01_ABOUT`/`02_SYSTEMS`/`03_CONNECT`, language toggle), just collapsed; toggle is keyboard-operable, no custom JS focus-trap (native disclosure pattern)
+- Below the tablet breakpoint, the nav links collapse behind a hamburger/menu toggle — same nav content (`01_ABOUT`/`02_SYSTEMS`/`03_CONNECT`, language toggle), just collapsed; toggle is keyboard-operable, no custom JS focus-trap (native disclosure pattern). Amended by 09-audit-fixes AC-2/AC-3: the toggle hit area is 44×44, the open panel spans the full viewport width, selecting a link closes the menu, and Escape closes it and returns focus to the toggle while focus is inside the menu (Escape pressed after focus has left the menu, e.g. after tapping empty panel space, does nothing)
 - In the collapsed mobile menu, the active-section link still shows the lime color + underline state (no slide animation there)
 
 ### AC-2 — Hero
@@ -91,7 +91,7 @@
 **Then:**
 - Semantic landmarks are used (`header`, `nav`, `main`, `footer`)
 - Every interactive element exposes a visible `:focus-visible` state
-- No custom JS focus-trap/keydown handling is introduced
+- No custom JS focus-trap/keydown handling is introduced, except the one Escape handler on the mobile nav disclosure (09-audit-fixes DD-3)
 - Storybook `@storybook/addon-a11y` axe checks pass for any new component stories
 
 ### AC-10 — Icon/Favicon
@@ -205,5 +205,90 @@
 **When** lint, type-check, unit tests, Playwright e2e and a11y checks run
 **Then:**
 - All pass; tests that assumed EN/ES switching are updated or removed accordingly; no new hardcoded strings outside i18n
+
+### 09-audit-fixes — Audit fixes: page margins, mobile menu, missing-asset 404, canonical host, reduced-motion scroll (2026-12-11)
+
+### AC-1 — Page side margins
+
+**Given** a visitor on any viewport from 320px to 1920px wide
+**When** any section of `/` renders
+**Then:**
+- Section content keeps at least 16px from each viewport edge below the desktop breakpoint and at least 24px from 1024px up
+- Above `container-max` plus margins, content stays centered and capped at 1280px
+- No horizontal scrollbar appears at any width
+- Header and footer keep their full-bleed treatment
+
+### AC-2 — Mobile menu toggle is easy to hit
+
+**Given** a visitor below the tablet breakpoint
+**When** the header renders
+**Then:**
+- The menu toggle's hit area is at least 44×44 CSS px
+- Its accessible name and keyboard operation are unchanged
+
+### AC-3 — Mobile menu closes and covers the page
+
+**Given** the mobile menu is open
+**When** the visitor selects a nav link, or presses Escape
+**Then:**
+- Selecting a link closes the menu and scrolls to that section
+- Escape closes the menu and returns focus to the toggle
+- While open, the panel spans the full viewport width with no page content visible beside it
+- No focus trap is introduced
+
+### AC-4 — Missing assets return 404
+
+**Given** a request for a path under `/assets/` that does not exist
+**When** the server responds
+**Then:**
+- The status is 404, not `index.html` with 200
+- The response carries no `immutable` long-lived cache header
+- Existing hashed assets keep their one-year immutable caching
+- `/` and non-asset paths behave as today
+
+### AC-5 — Canonical host answers directly
+
+**Given** a crawler reads `index.html`, `sitemap.xml`, `robots.txt`, `llms.txt` and the manifest
+**When** it follows the canonical URL
+**Then:**
+- All of them name the same origin: the apex `https://fierrojota.com`
+- That origin answers 200 without a redirect; `www.fierrojota.com` redirects permanently to it
+- The host switch is made by the owner in the Vercel domain settings; the repo only has to stay consistent with it
+
+### AC-6 — Smooth scroll respects reduced motion
+
+**Given** a visitor with `prefers-reduced-motion: reduce`
+**When** they activate a nav link
+**Then:**
+- The page jumps to the section without an animated scroll
+- Visitors without that preference keep the current smooth scroll
+- The scrolled-to section is still not hidden under the fixed header
+
+### AC-7 — Link and chip presentation is consistent
+
+**Given** a visitor on `/`
+**When** buttons, chips and footer links render
+**Then:**
+- Buttons rendered as links show no text underline in any state
+- Chips in project cards size to their content, as in the Builder section
+- Footer links have a hit area at least 24px tall
+- GitHub, LinkedIn and YouTube footer links all open in a new tab with `rel="noopener noreferrer"`; the email link does not
+
+### AC-8 — Docs name the real site
+
+**Given** a reader opens `PRODUCT.md` or `.specs/README.md`
+**When** they read the domain, stack and project list
+**Then:**
+- The domain is `fierrojota.com`
+- Stack and projects match what the repo actually uses and ships
+
+### AC-9 — Quality gates hold
+
+**Given** the change is built
+**When** lint, type-check, unit tests, Playwright e2e and a11y checks run
+**Then:**
+- All pass
+- e2e covers AC-1 (at 390, 1024 and 1280px), AC-2 and AC-3
+- Lighthouse scores on the live site do not drop below today's 100/100/100/100
 
 <!-- next feature entries are appended above this line -->

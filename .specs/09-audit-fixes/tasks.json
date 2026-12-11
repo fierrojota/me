@@ -1,0 +1,178 @@
+{
+  "slug": "09-audit-fixes",
+  "created": "2026-12-10",
+  "layers": {
+    "ui": [
+      {
+        "id": "ui-1",
+        "title": "Page margins: --page-margin token, .container-max width, header and footer padding",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "DD-1",
+          "DD-2"
+        ],
+        "files": [
+          "packages/ui/src/tokens.css",
+          "packages/ui/src/layout.css",
+          "apps/web/src/pages/home.css"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-2",
+        "title": "Mobile menu: 44x44 toggle, full-width panel, close on link click and Escape + 3 Nav tests",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-2",
+          "AC-3",
+          "DD-3",
+          "DD-4"
+        ],
+        "files": [
+          "packages/ui/src/components/nav.css",
+          "packages/ui/src/components/Nav.tsx",
+          "packages/ui/src/components/Nav.test.tsx",
+          "apps/web/src/pages/home.css"
+        ],
+        "dependencies": [
+          "ui-1"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-3",
+        "title": "Smooth scroll only without a reduced-motion preference",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-6"
+        ],
+        "files": [
+          "apps/web/src/index.css"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-4",
+        "title": "Presentation: .btn without underline, chips sized to content, footer links 24px and new tab + HomePage test",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-7"
+        ],
+        "files": [
+          "packages/ui/src/components/button.css",
+          "apps/web/src/pages/home.css",
+          "apps/web/src/components/home/Connect.tsx",
+          "apps/web/src/pages/HomePage.test.tsx"
+        ],
+        "dependencies": [
+          "ui-2"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-5",
+        "title": "Canonical origin test: every fierrojota.com URL in index.html, sitemap, robots and llms uses the apex",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-5"
+        ],
+        "files": [
+          "apps/web/src/lib/canonical.test.ts"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-6",
+        "title": "Docs drift: domain, web stack and flagship builds in PRODUCT.md and .specs/README.md",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-8"
+        ],
+        "files": [
+          "PRODUCT.md",
+          ".specs/README.md"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-7",
+        "title": "Playwright audit-fixes.spec.ts: margins at 3 widths, toggle size, menu close, reduced motion, presentation",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-6",
+          "AC-7",
+          "AC-9"
+        ],
+        "files": [
+          "apps/e2e/tests/audit-fixes.spec.ts"
+        ],
+        "dependencies": [
+          "ui-1",
+          "ui-2",
+          "ui-3",
+          "ui-4"
+        ],
+        "status": "pending"
+      }
+    ],
+    "infra": [
+      {
+        "id": "infra-1",
+        "title": "vercel.json: SPA rewrite excludes /assets/ so missing chunks return 404",
+        "agent": "j-flow-devops",
+        "spec_refs": [
+          "AC-4",
+          "DD-5"
+        ],
+        "files": [
+          "apps/web/vercel.json"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      }
+    ]
+  },
+  "ac_coverage": {
+    "AC-1": [
+      "ui-1",
+      "ui-7"
+    ],
+    "AC-2": [
+      "ui-2",
+      "ui-7"
+    ],
+    "AC-3": [
+      "ui-2",
+      "ui-7"
+    ],
+    "AC-4": [
+      "infra-1"
+    ],
+    "AC-5": [
+      "ui-5"
+    ],
+    "AC-6": [
+      "ui-3",
+      "ui-7"
+    ],
+    "AC-7": [
+      "ui-4",
+      "ui-7"
+    ],
+    "AC-8": [
+      "ui-6"
+    ],
+    "AC-9": [
+      "ui-7"
+    ]
+  },
+  "uncovered_acs": []
+}
