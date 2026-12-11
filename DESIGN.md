@@ -110,7 +110,8 @@ Not planned for v1 — mirrors dark mode tokens above (single-theme site).
 |---|---|---|
 | `base` | 4px | Baseline unit |
 | `gutter` | 16px | Grid gutter (desktop: 24px, see Layout) |
-| `margin` | 24px | Page/side margins |
+| `margin` | 24px | Dot-grid background cell |
+| `page-margin` | 16px (24px ≥768px) | Page/side margins (header, `.container-max`, footer, mobile nav panel) |
 | `container-max` | 1280px | Max content width |
 
 **Rounding:** `0px` everywhere — strictly sharp corners (see Shapes). No rounding scale; brutalist aesthetic rejects rounded corners entirely.
