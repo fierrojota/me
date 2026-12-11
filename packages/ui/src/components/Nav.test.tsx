@@ -46,4 +46,41 @@ describe('Nav', () => {
     fireEvent.click(screen.getByLabelText('Menu'));
     expect(details).toHaveAttribute('open');
   });
+
+  function renderOpenMenu() {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <Nav brand="me" links={links} menuLabel="Menu" />
+      </MemoryRouter>,
+    );
+    const details = container.querySelector<HTMLDetailsElement>('details.nav__disclosure')!;
+    details.open = true;
+    return details;
+  }
+
+  it('closes the open disclosure when a nav link is clicked', () => {
+    const details = renderOpenMenu();
+    fireEvent.click(screen.getByText('Work'));
+    expect(details).not.toHaveAttribute('open');
+  });
+
+  it('closes the open disclosure on Escape and returns focus to the toggle', () => {
+    const details = renderOpenMenu();
+    screen.getByText('Work').focus();
+    fireEvent.keyDown(screen.getByText('Work'), { key: 'Escape' });
+    expect(details).not.toHaveAttribute('open');
+    expect(screen.getByLabelText('Menu')).toHaveFocus();
+  });
+
+  it('ignores Escape while the disclosure is closed', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Nav brand="me" links={links} menuLabel="Menu" />
+      </MemoryRouter>,
+    );
+    const home = screen.getByText('Home');
+    home.focus();
+    fireEvent.keyDown(home, { key: 'Escape' });
+    expect(home).toHaveFocus();
+  });
 });

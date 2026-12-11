@@ -11,6 +11,7 @@ export type NavProps = {
 };
 
 export function Nav({ brand, links, cta, menuLabel = 'Menu', activeTo }: NavProps) {
+  const detailsRef = useRef<HTMLDetailsElement>(null);
   const linksWrapRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef(new Map<string, HTMLAnchorElement>());
   const [indicator, setIndicator] = useState({ x: 0, width: 0 });
@@ -43,7 +44,22 @@ export function Nav({ brand, links, cta, menuLabel = 'Menu', activeTo }: NavProp
   return (
     <nav className="nav">
       <div className="nav__brand">{brand}</div>
-      <details className="nav__disclosure">
+      {/* <details> is interactive content in HTML; the rule's list omits it.
+          The listener sits here so Escape bubbling from the toggle, any link
+          or the cta slot closes the menu. */}
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
+      <details
+        className="nav__disclosure"
+        ref={detailsRef}
+        // The one keydown handler on this disclosure: <details> has no native
+        // Escape-to-close. No focus trap — Tab keeps leaving the menu.
+        onKeyDown={(event) => {
+          const details = event.currentTarget;
+          if (event.key !== 'Escape' || !details.open) return;
+          details.open = false;
+          details.querySelector('summary')?.focus();
+        }}
+      >
         {/* No role="button" here: <summary> inside <details> is already a
             disclosure and exposes aria-expanded natively. Overriding the role
             throws that state away — a screen reader would announce "Menu,
@@ -59,6 +75,12 @@ export function Nav({ brand, links, cta, menuLabel = 'Menu', activeTo }: NavProp
                   <NavLink
                     className="nav__link"
                     to={link.to}
+                    // A link was chosen: close the mobile menu so it stops
+                    // covering the section being scrolled to. No-op on
+                    // desktop, where the disclosure is never open.
+                    onClick={() => {
+                      if (detailsRef.current) detailsRef.current.open = false;
+                    }}
                     ref={(el) => {
                       if (el) linkRefs.current.set(link.to, el);
                       else linkRefs.current.delete(link.to);

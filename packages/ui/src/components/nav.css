@@ -102,7 +102,13 @@
   }
 
   .nav__toggle {
-    display: block;
+    /* 44x44 hit area around the 20px icon; the negative margin keeps the
+       icon itself on the page margin. */
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-end: -12px;
   }
 
   .nav__collapsible {
@@ -112,7 +118,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 16px var(--spacing-margin);
+    padding: 16px var(--page-margin);
     background: var(--background);
     border-bottom: 1px solid var(--outline-variant);
   }

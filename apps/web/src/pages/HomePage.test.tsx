@@ -159,22 +159,20 @@ describe('HomePage', () => {
       expect(
         screen.getByText(new RegExp(`fierrojota\\.com // ${new Date().getFullYear()}`)),
       ).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: es.connect.footerGithub })).toHaveAttribute(
-        'href',
-        'https://github.com/fierrojota',
-      );
-      expect(screen.getByRole('link', { name: es.connect.footerLinkedin })).toHaveAttribute(
-        'href',
-        'https://linkedin.com/in/fierrojota',
-      );
-      const youtube = screen.getByRole('link', { name: es.connect.footerYoutube });
-      expect(youtube).toHaveAttribute('href', 'https://www.youtube.com/@fierrojota');
-      expect(youtube).toHaveAttribute('target', '_blank');
-      expect(youtube).toHaveAttribute('rel', 'noopener noreferrer');
-      expect(screen.getByRole('link', { name: es.connect.footerEmail })).toHaveAttribute(
-        'href',
-        'mailto:connect@fierrojota.com',
-      );
+      const external = [
+        [es.connect.footerGithub, 'https://github.com/fierrojota'],
+        [es.connect.footerLinkedin, 'https://linkedin.com/in/fierrojota'],
+        [es.connect.footerYoutube, 'https://www.youtube.com/@fierrojota'],
+      ];
+      for (const [name, href] of external) {
+        const link = screen.getByRole('link', { name });
+        expect(link).toHaveAttribute('href', href);
+        expect(link).toHaveAttribute('target', '_blank');
+        expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+      const email = screen.getByRole('link', { name: es.connect.footerEmail });
+      expect(email).toHaveAttribute('href', 'mailto:connect@fierrojota.com');
+      expect(email).not.toHaveAttribute('target');
       const footerLinks = Array.from(
         document.querySelectorAll('.connect__footer-links a'),
         (a) => a.textContent,

@@ -1,4 +1,8 @@
-html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+html { scroll-snap-type: y proximity; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 

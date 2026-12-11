@@ -101,6 +101,7 @@
   --spacing-gutter: 16px;
   --spacing-gutter-desktop: 24px;
   --spacing-margin: 24px;
+  --page-margin: 16px;
   --container-max: 1280px;
 
   --radius: 0px;
@@ -108,6 +109,7 @@
 
 @media (min-width: 768px) {
   [data-theme="dark"] {
+    --page-margin: 24px;
     --headline-lg-font-size: 48px;
     --headline-lg-line-height: 1.1;
   }

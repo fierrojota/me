@@ -34,7 +34,15 @@
   height: 100%;
   display: flex;
   align-items: center;
-  padding-inline: var(--spacing-margin);
+  padding-inline: var(--page-margin);
+}
+
+/* The sticky header, not .nav, is the mobile panel's containing block: the
+   panel then spans the viewport instead of the header's padded content box. */
+@media (max-width: 767px) {
+  .site-header .nav {
+    position: static;
+  }
 }
 
 .site-header__logo {
@@ -319,6 +327,11 @@
   gap: 12px;
 }
 
+/* The column flex stretches children; a chip is as wide as its text. */
+.project-card__body .chip {
+  align-self: flex-start;
+}
+
 .project-card__image,
 .project-card__glyph {
   display: block;
@@ -378,7 +391,7 @@
 .connect__footer {
   margin-top: 48px;
   padding-top: 24px;
-  padding-inline: var(--spacing-margin);
+  padding-inline: var(--page-margin);
   border-top: 1px solid var(--outline-variant);
   display: flex;
   flex-wrap: wrap;
@@ -400,5 +413,8 @@
 }
 
 .connect__footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px; /* WCAG 2.5.8 target size */
   color: var(--on-surface);
 }

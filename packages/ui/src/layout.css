@@ -19,6 +19,10 @@
 }
 
 .container-max {
-  max-width: var(--container-max);
+  /* Explicit width, not max-width: inside the column-flex sections (Hero,
+     Builder, Connect) `margin-inline: auto` alone shrinks the box to its
+     content. The page margin lives here so sections keep full-bleed
+     backgrounds. */
+  width: min(100% - 2 * var(--page-margin), var(--container-max));
   margin-inline: auto;
 }

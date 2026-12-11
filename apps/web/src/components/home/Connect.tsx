@@ -36,10 +36,14 @@ export function Connect() {
         </div>
         <ul className="connect__footer-links text-label-md">
           <li>
-            <a href="https://github.com/fierrojota">{t('connect.footerGithub')}</a>
+            <a href="https://github.com/fierrojota" target="_blank" rel="noopener noreferrer">
+              {t('connect.footerGithub')}
+            </a>
           </li>
           <li>
-            <a href="https://linkedin.com/in/fierrojota">{t('connect.footerLinkedin')}</a>
+            <a href="https://linkedin.com/in/fierrojota" target="_blank" rel="noopener noreferrer">
+              {t('connect.footerLinkedin')}
+            </a>
           </li>
           <li>
             <a href="https://www.youtube.com/@fierrojota" target="_blank" rel="noopener noreferrer">
