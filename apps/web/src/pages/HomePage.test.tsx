@@ -115,7 +115,7 @@ describe('HomePage', () => {
       expect(document.querySelector('#featured-systems .chip')).toBeNull();
     });
 
-    it('sizes the desktop treemap by weight (now > j-flow > spec-kit-finanzas > superclean > me)', () => {
+    it('sizes the desktop treemap by weight (spec-kit-finanzas > now > j-flow > superclean > me)', () => {
       renderHomePage();
       const area = (title: string) => {
         const cell = screen.getByRole('heading', { name: title }).closest('.project-card-cell')! as HTMLElement;
@@ -124,9 +124,9 @@ describe('HomePage', () => {
           parseFloat(cell.style.getPropertyValue('--rect-height'))
         );
       };
+      expect(area(es.featuredSystems.specKitFinanzas.title)).toBeGreaterThan(area(es.featuredSystems.now.title));
       expect(area(es.featuredSystems.now.title)).toBeGreaterThan(area(es.featuredSystems.jFlow.title));
-      expect(area(es.featuredSystems.jFlow.title)).toBeGreaterThan(area(es.featuredSystems.specKitFinanzas.title));
-      expect(area(es.featuredSystems.specKitFinanzas.title)).toBeGreaterThan(area(es.featuredSystems.superclean.title));
+      expect(area(es.featuredSystems.jFlow.title)).toBeGreaterThan(area(es.featuredSystems.superclean.title));
       expect(area(es.featuredSystems.superclean.title)).toBeGreaterThan(area(es.featuredSystems.me.title));
     });
 
