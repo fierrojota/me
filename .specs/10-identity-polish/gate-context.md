@@ -13,3 +13,17 @@
 
 [TASK PLAN] approved 2026-12-11
   → 7 tasks in 1 layer (ui), 9 ACs covered, none uncovered
+  ⚠ smoke check ui 2026-12-11 — committed under the plan approval; agent compared 1440x900 before/after screenshots and measured AC-5, AC-6 and P5 in a local browser; owner manual check pending (review/web.md)
+  → AC-9 baseline: live mobile Lighthouse LCP median 1579 ms (1498, 1579, 1596), system Chrome 158, before deploy
+
+[BUILD] completed 2026-12-11
+  → layers: ui ✓ (f69b107)
+
+[QA] green 2026-12-12
+  → automated checks pass; owner confirmed review/web.md 1–5, 7 and the card PNG; AC-7 platform preview and AC-9 live Lighthouse pending deploy
+
+[REVIEW] approved 2026-12-12
+  → fresh-context Opus reviewer: 0 Critical, 2 Major, 6 Minor; Majors and 4 Minors fixed in 80bd893; dashes outside the page fixed in 908e86b (owner decision); Chip CSS in the bundle left as a known gap
+
+[FINISH] completed 2026-12-12
+  → docs: feature README, architecture and feature docs, CHANGELOG, landing-page system spec amended (hero chip, card tags, Builder labels, chip width) and 10 ACs appended
