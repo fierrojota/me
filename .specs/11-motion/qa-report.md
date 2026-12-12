@@ -24,7 +24,13 @@ Gate: green
 
 `review/web.md` sections 1–8 confirmed.
 
-## Pending after deploy
+## Live after deploy (2026-12-12, a9a3d48)
 
-- AC-3 / AC-10: live mobile Lighthouse — LCP element is the headline; performance median of 3 (system Chrome) ≥ 99
-- AC-10: desktop 100×4
+| Run | Mobile performance | LCP | CLS | LCP element |
+|---|---|---|---|---|
+| 1 | 99 | 1819ms | 0.000 | `h1.hero__headline` |
+| 2 | 100 | 1528ms | 0.000 | `h1.hero__headline` |
+| 3 | 100 | 1428ms | 0.000 | `h1.hero__headline` |
+
+- AC-3: met. The headline is the mobile LCP element in all three runs.
+- AC-10: met. Mobile median 100 (≥ 99), LCP median 1528ms. Desktop 100 in all four categories, LCP 380ms.
