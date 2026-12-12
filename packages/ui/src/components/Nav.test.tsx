@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { Nav } from './Nav';
 
@@ -29,6 +29,28 @@ describe('Nav', () => {
     );
     expect(screen.getByText('Work')).toHaveAttribute('aria-current', 'page');
     expect(screen.getByText('Home')).not.toHaveAttribute('aria-current');
+  });
+
+  it('places the indicator without a transition first, and enables the transition on the next frame', async () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <Nav brand="me" links={links} activeTo="/work" />
+      </MemoryRouter>,
+    );
+    const indicator = container.querySelector('.nav__indicator')!;
+    // First placement must not animate (11-motion AC-7).
+    expect(indicator).not.toHaveClass('nav__indicator--ready');
+    await waitFor(() => expect(indicator).toHaveClass('nav__indicator--ready'));
+  });
+
+  it('keeps the transition off while there is no active link to place it under', async () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <Nav brand="me" links={links} />
+      </MemoryRouter>,
+    );
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    expect(container.querySelector('.nav__indicator')).not.toHaveClass('nav__indicator--ready');
   });
 
   it('renders the mobile disclosure closed by default and opens it on toggle click', () => {

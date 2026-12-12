@@ -1,8 +1,28 @@
 import iconUrl from '../../assets/icon-64.png';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export function Connect() {
   const { t } = useTranslation('home');
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Marks the section seen the first time half of it is on screen, so the
+  // status cursor blinks when someone is there to see it (11-motion AC-8).
+  // Without IntersectionObserver the cursor simply stays solid.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        section.dataset.seen = '';
+        observer.disconnect();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     // Hand-rolled — NOT <Section>. Replicates Section's own className-building
@@ -12,7 +32,7 @@ export function Connect() {
     // See DD-38: a one-off escape hatch for Connect only — Hero/Builder/
     // FeaturedSystems (Section's other 3 consumers) are untouched and keep
     // using the shared primitive exactly as before.
-    <section id="connect" className="section connect section--snap">
+    <section id="connect" className="section connect section--snap" ref={sectionRef}>
       <div className="container-max">
         <div className="connect__card">
           <h2 className="text-headline-lg">{t('connect.headline')}</h2>

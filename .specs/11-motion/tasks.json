@@ -1,0 +1,194 @@
+{
+  "slug": "11-motion",
+  "created": "2026-12-12",
+  "layers": {
+    "ui": [
+      {
+        "id": "ui-1",
+        "title": "Easing tokens and DESIGN.md Motion section",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "DD-1"
+        ],
+        "files": [
+          "packages/ui/src/tokens.css",
+          "DESIGN.md"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-2",
+        "title": "Hero entrance, drawn underline, full-screen mobile hero",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-2",
+          "AC-3",
+          "AC-9",
+          "DD-2",
+          "DD-3",
+          "DD-9"
+        ],
+        "files": [
+          "apps/web/src/pages/home.css"
+        ],
+        "dependencies": [
+          "ui-1"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-3",
+        "title": "Button press scale",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-4",
+          "AC-9",
+          "DD-4",
+          "DD-9"
+        ],
+        "files": [
+          "packages/ui/src/components/button.css"
+        ],
+        "dependencies": [
+          "ui-1"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-4",
+        "title": "Card border transition and mobile menu entry",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-5",
+          "AC-6",
+          "AC-9",
+          "DD-5",
+          "DD-6",
+          "DD-9"
+        ],
+        "files": [
+          "apps/web/src/pages/home.css",
+          "packages/ui/src/components/nav.css"
+        ],
+        "dependencies": [
+          "ui-1"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-5",
+        "title": "Nav indicator: no first-load animation, 250ms ease-in-out after",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-7",
+          "AC-9",
+          "DD-7",
+          "DD-9"
+        ],
+        "files": [
+          "packages/ui/src/components/Nav.tsx",
+          "packages/ui/src/components/Nav.test.tsx",
+          "packages/ui/src/components/nav.css"
+        ],
+        "dependencies": [
+          "ui-1"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-6",
+        "title": "Terminal cursor that blinks when Connect is seen",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-8",
+          "AC-9",
+          "DD-8",
+          "DD-9"
+        ],
+        "files": [
+          "apps/web/src/components/home/Connect.tsx",
+          "apps/web/src/pages/HomePage.test.tsx",
+          "apps/web/src/pages/home.css"
+        ],
+        "dependencies": [
+          "ui-1"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-7",
+        "title": "e2e motion.spec.ts",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-2",
+          "AC-3",
+          "AC-4",
+          "AC-5",
+          "AC-6",
+          "AC-7",
+          "AC-8",
+          "AC-9",
+          "AC-10"
+        ],
+        "files": [
+          "apps/e2e/tests/motion.spec.ts"
+        ],
+        "dependencies": [
+          "ui-2",
+          "ui-3",
+          "ui-4",
+          "ui-5",
+          "ui-6"
+        ],
+        "status": "pending"
+      }
+    ]
+  },
+  "ac_coverage": {
+    "AC-1": [
+      "ui-1"
+    ],
+    "AC-2": [
+      "ui-2",
+      "ui-7"
+    ],
+    "AC-3": [
+      "ui-2",
+      "ui-7"
+    ],
+    "AC-4": [
+      "ui-3",
+      "ui-7"
+    ],
+    "AC-5": [
+      "ui-4",
+      "ui-7"
+    ],
+    "AC-6": [
+      "ui-4",
+      "ui-7"
+    ],
+    "AC-7": [
+      "ui-5",
+      "ui-7"
+    ],
+    "AC-8": [
+      "ui-6",
+      "ui-7"
+    ],
+    "AC-9": [
+      "ui-2",
+      "ui-3",
+      "ui-4",
+      "ui-5",
+      "ui-6",
+      "ui-7"
+    ],
+    "AC-10": [
+      "ui-7"
+    ]
+  },
+  "uncovered_acs": []
+}

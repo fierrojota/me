@@ -15,6 +15,10 @@ export function Nav({ brand, links, cta, menuLabel = 'Menu', activeTo }: NavProp
   const linksWrapRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef(new Map<string, HTMLAnchorElement>());
   const [indicator, setIndicator] = useState({ x: 0, width: 0 });
+  // False until the indicator has been placed under a real link once, so that
+  // first placement appears in place instead of growing from zero (11-motion
+  // AC-7). The transition class is added on the following frame.
+  const [ready, setReady] = useState(false);
 
   useLayoutEffect(() => {
     // NavLink's own isActive/aria-current always fires "page" for hash-only
@@ -35,11 +39,16 @@ export function Nav({ brand, links, cta, menuLabel = 'Menu', activeTo }: NavProp
       const wrapRect = wrap.getBoundingClientRect();
       const linkRect = activeLink.getBoundingClientRect();
       setIndicator({ x: linkRect.left - wrapRect.left, width: linkRect.width });
+      if (!ready) frame = requestAnimationFrame(() => setReady(true));
     };
+    let frame = 0;
     measure();
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [activeTo, links]);
+    return () => {
+      window.removeEventListener('resize', measure);
+      cancelAnimationFrame(frame);
+    };
+  }, [activeTo, links, ready]);
 
   return (
     <nav className="nav">
@@ -92,7 +101,7 @@ export function Nav({ brand, links, cta, menuLabel = 'Menu', activeTo }: NavProp
               ))}
             </ul>
             <span
-              className="nav__indicator"
+              className={ready ? 'nav__indicator nav__indicator--ready' : 'nav__indicator'}
               aria-hidden="true"
               // scaleX off a 1px base rather than animating `width`: width is
               // not a compositable property, so transitioning it forced layout

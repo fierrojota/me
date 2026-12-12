@@ -183,4 +183,25 @@ Settled in 10-identity-polish (Hallmark v2.0.0 polish pass). Each rule names the
 - **Plain punctuation.** No middle dots joining items (use commas), no em or en dashes in visible copy (use a colon, a comma or a new sentence), no emoji (gates 63, 19, 30a).
 - **Small text.** Uppercase is for controls only, tracked 0.04em or less; any other text at 15px or under is sentence case and untracked (gate 67).
 
+## Motion
+
+Settled in 11-motion with Emil Kowalski's skills (`find-animation-opportunities`, `choreograph`). Every movement names its purpose; everything else stays still. CSS only, no library.
+
+**Tokens:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for things entering or responding to the user; `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` for things already on screen moving somewhere else. Only `transform` and `opacity` animate (the hero underline's `background-size` is the one exception, once, 400ms). Never `transition: all`, never bounce.
+
+| Where | Motion | Purpose |
+|---|---|---|
+| Hero, on load | headline rises 12px over 600ms (opacity untouched, it is the LCP); subcopy at 100ms and CTAs at 180ms fade and rise 8/6px over 500ms; lime underline draws at 450ms over 400ms | Delight, once per visit |
+| Buttons | `:active` scale 0.97, 160ms `--ease-out` transition | Feedback |
+| Project cards | lime border eases in over 150ms on hover-capable pointers; focus ring stays instant | Feedback |
+| Mobile menu | panel fades in and moves down 8px over 200ms when opened; closes instantly | Prevent a jarring change |
+| Nav indicator | slides between links in 250ms `--ease-in-out`; no animation on first placement | Spatial consistency |
+| Connect status | block cursor blinks 5 times (hard steps) once the section is seen, then stays solid | Delight, once |
+
+**Never moves:** sections on scroll (no reveals), project images (no zoom), the secondary button fill, menu links (no stagger), anything ambient or looping.
+
+**Reduced motion:** movement lives under `prefers-reduced-motion: no-preference`. With `reduce`, nothing slides, rises or scales; fades may stay, the underline is already drawn, the cursor is solid.
+
+---
+
 (Further components documented in `packages/ui/src/{component}/README.md` as they're built.)

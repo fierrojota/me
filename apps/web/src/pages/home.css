@@ -84,8 +84,69 @@
 
 .hero__highlight {
   color: var(--primary-container);
-  text-decoration: underline;
-  text-underline-offset: 8px;
+  /* A background strip, not text-decoration, so it can draw left to right
+     (11-motion). The default box-decoration-break: slice treats the wrapped
+     phrase as one strip, so it draws line by line. */
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.06em;
+}
+
+/* On phones the hero fills the first screen too, so the headline (not the
+   Builder photo) is the largest thing on it: the page's LCP (11-motion AC-3). */
+@media (max-width: 1023px) {
+  .hero {
+    min-height: calc(100svh - var(--site-header-height));
+  }
+}
+
+/* Hero entrance, once on load (11-motion DD-2). Lead: the headline rises and
+   never fades, it is the LCP element. Support: subcopy then both CTAs, with
+   shrinking gaps (100ms, 80ms). Decoration: the underline draws as the
+   headline settles. Ends at 850ms. Pure CSS with fill-mode both, so it needs
+   no script to end visible. */
+@keyframes hero-rise {
+  from { transform: translateY(12px); }
+}
+
+@keyframes hero-fade-rise {
+  from { opacity: 0; transform: translateY(var(--rise, 8px)); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+
+@keyframes hero-underline {
+  from { background-size: 0% 0.06em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__headline {
+    animation: hero-rise 600ms var(--ease-out) both;
+  }
+
+  .hero__subcopy {
+    animation: hero-fade-rise 500ms var(--ease-out) 100ms both;
+  }
+
+  .hero__ctas {
+    --rise: 6px;
+    animation: hero-fade-rise 500ms var(--ease-out) 180ms both;
+  }
+
+  .hero__highlight {
+    animation: hero-underline 400ms var(--ease-out) 450ms both;
+  }
+}
+
+/* Reduced motion: nothing moves; support content still fades in, together. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__subcopy,
+  .hero__ctas {
+    animation: hero-fade 300ms var(--ease-out) both;
+  }
 }
 
 .hero__subcopy {
@@ -231,6 +292,14 @@
 .project-card-cell:focus-visible {
   outline: 2px solid var(--primary-container);
   outline-offset: 2px;
+}
+
+/* The lime border eases in on hover (11-motion AC-5); the focus outline above
+   has no transition, so keyboard focus still shows at once (Hallmark gate 15). */
+@media (hover: hover) and (pointer: fine) {
+  .project-card-cell .card {
+    transition: border-color 150ms var(--ease-out);
+  }
 }
 
 @media (min-width: 768px) {
@@ -406,4 +475,27 @@
   align-items: center;
   min-height: 24px; /* WCAG 2.5.8 target size */
   color: var(--on-surface);
+}
+
+/* Terminal cursor after the Connect status (11-motion AC-8). Empty content,
+   so screen readers skip it. It blinks five times once the section has been
+   seen (Connect.tsx sets data-seen), then stays solid. */
+.connect__status::after {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-inline-start: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connect[data-seen] .connect__status::after {
+    animation: cursor-blink 1s steps(1) 5;
+  }
 }

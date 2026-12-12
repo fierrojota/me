@@ -56,9 +56,11 @@
   pointer-events: none;
 }
 
+/* Only after the first placement (Nav.tsx `ready`), so it never grows from
+   zero on load; then it slides between links (11-motion AC-7). */
 @media (prefers-reduced-motion: no-preference) {
-  .nav__indicator {
-    transition: transform 200ms ease;
+  .nav__indicator--ready {
+    transition: transform 250ms var(--ease-in-out);
   }
 }
 
@@ -131,6 +133,33 @@
      aria-current highlight (above) is the mobile active state instead */
   .nav__indicator {
     display: none;
+  }
+
+  /* Menu entry (11-motion DD-6): the animation restarts each time [open] is
+     set; closing hides the content at once. Keyframes rather than
+     @starting-style, because the panel never passes through display: none
+     inside <details>. */
+  .nav__disclosure[open] > .nav__collapsible {
+    animation: nav-panel-in 200ms var(--ease-out);
+  }
+}
+
+@keyframes nav-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes nav-panel-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .nav__disclosure[open] > .nav__collapsible {
+    animation-name: nav-panel-fade;
   }
 }
 

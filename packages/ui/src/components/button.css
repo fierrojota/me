@@ -30,3 +30,15 @@
   outline: 2px solid var(--primary-container);
   outline-offset: 2px;
 }
+
+/* Press feedback (11-motion AC-4). A transition, not a keyframe, so fast
+   repeated taps retarget instead of restarting. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}

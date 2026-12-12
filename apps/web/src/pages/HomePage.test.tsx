@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { I18nextProvider } from 'react-i18next';
 import es from '../locales/es/home.json';
@@ -167,6 +167,33 @@ describe('HomePage', () => {
         'mailto:connect@fierrojota.com',
       );
       expect(screen.getByText(es.connect.status)).toBeInTheDocument();
+    });
+
+    it('marks the section seen once half of it is on screen, so the status cursor blinks then', () => {
+      let notify: (entries: Partial<IntersectionObserverEntry>[]) => void = () => {};
+      const disconnect = vi.fn();
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+            notify = callback;
+          }
+          observe() {}
+          disconnect = disconnect;
+        },
+      );
+      try {
+        const { container } = renderHomePage();
+        const section = container.querySelector('#connect') as HTMLElement;
+        expect(section).not.toHaveAttribute('data-seen');
+        act(() => notify([{ isIntersecting: false }]));
+        expect(section).not.toHaveAttribute('data-seen');
+        act(() => notify([{ isIntersecting: true }]));
+        expect(section).toHaveAttribute('data-seen');
+        expect(disconnect).toHaveBeenCalled();
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
 
     it('renders the former Footer brand/year and GitHub/LinkedIn/Email links inside the Connect section', () => {

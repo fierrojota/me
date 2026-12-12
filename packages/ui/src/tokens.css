@@ -105,6 +105,11 @@
   --container-max: 1280px;
 
   --radius: 0px;
+
+  /* Motion (11-motion): ease-out for things entering or responding, ease-in-out
+     for things already on screen moving to a new place. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @media (min-width: 768px) {
