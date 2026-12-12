@@ -10,3 +10,4 @@ A catalog of all shipped features and what they enable.
 | [Brand alignment](07-brand-alignment.md) | Makes the site Spanish only, states the author's positioning, and links the YouTube channel | 2026-10-09 |
 | [Audit fixes](09-audit-fixes.md) | Fixes screen-edge margins, the phone menu, reduced-motion scrolling and stale cached files found in a site audit | 2026-12-11 |
 | [Identity polish](10-identity-polish.md) | Removes template-looking badges, tags and punctuation, aligns the project grid and adds a share preview card | 2026-12-12 |
+| [Motion](11-motion.md) | Adds a one-time hero entrance and small, purposeful feedback on buttons, cards, the menu and the contact section | 2026-12-12 |

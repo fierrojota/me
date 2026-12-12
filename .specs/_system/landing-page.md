@@ -2,7 +2,7 @@
 
 > Source of truth for the current behavior of this domain.
 > Auto-updated by `/j-flow-finish`. Do not edit manually outside of a finish run.
-> Last updated: 2026-12-12 by feature `10-identity-polish`
+> Last updated: 2026-12-12 by feature `11-motion`
 
 ## Behaviors
 
@@ -22,7 +22,7 @@
 - All header links/buttons are keyboard-navigable with visible focus
 - Header stays fixed to the top of the viewport while the page scrolls
 - `00_INIT` scrolls to the Hero section, `01_ABOUT` scrolls to the Builder section, `02_SYSTEMS` scrolls to the Featured Systems section, `03_CONNECT` scrolls to the Connect section
-- Nav-link scrolling animates smoothly (only without a reduced-motion preference — 09-audit-fixes AC-6), and the scrolled-to section's content is never obscured under the fixed header
+- Nav-link scrolling animates smoothly (only without a reduced-motion preference — 09-audit-fixes AC-6; every other motion has a reduced-motion variant too — 11-motion AC-9), and the scrolled-to section's content is never obscured under the fixed header
 - The header's content spans the full viewport width (not clamped to the page's `container-max` width) with page-margin side padding, matching the mockup's edge-to-edge header
 - Nav links render horizontally centered on that full header width (between the brand mark and the right edge; the language toggle was removed in 07-brand-alignment), independent of viewport size
 - Below the tablet breakpoint, the nav links collapse behind a hamburger/menu toggle — same nav content (`01_ABOUT`/`02_SYSTEMS`/`03_CONNECT`, language toggle), just collapsed; toggle is keyboard-operable, no custom JS focus-trap (native disclosure pattern). Amended by 09-audit-fixes AC-2/AC-3: the toggle hit area is 44×44, the open panel spans the full viewport width, selecting a link closes the menu, and Escape closes it and returns focus to the toggle while focus is inside the menu (Escape pressed after focus has left the menu, e.g. after tapping empty panel space, does nothing)
@@ -130,7 +130,7 @@
 - On desktop (≥1024px), the Hero, Builder, Featured Systems, and Connect sections each render at EXACTLY the viewport height (100vh, minus the fixed header height)
 - Each section's content fits entirely within that fixed height with no internal scrolling (per-section internal scroll is an acceptable last-resort fallback only)
 - On desktop, scrolling snaps to these 4 sections' boundaries (CSS scroll-snap)
-- Below desktop (tablet/mobile), these 4 sections use their natural content height instead — no forced 100vh, no scroll-snap
+- Below desktop (tablet/mobile), these 4 sections use their natural content height instead — no forced 100vh, no scroll-snap; the Hero alone is at least the viewport height minus the header, so its headline is the first screen's largest element (11-motion AC-3)
 - Connect is the last section on the page — no separate, shorter section after it
 
 ### 07-brand-alignment — Brand alignment: Spanish-only site, positioning copy, YouTube link (2026-10-09)
@@ -356,5 +356,75 @@ the lime hero phrase as the only highlighted phrase; mono as the voice of contro
 - Sections still fit without internal scroll at 1024×768, 1280×720, 1440×900 (P5)
 - Lighthouse on the live site: desktop 100 in all four; mobile median of 3 runs with the same browser
   is 99 or more, LCP no worse than the median measured the same way before deploy
+
+### 11-motion — Motion: easing tokens, one-time hero entrance, press and hover feedback, menu entry, nav indicator, terminal cursor (2026-12-12)
+
+### AC-1 Motion tokens
+
+**Then:**
+- `tokens.css` defines `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` and `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`; every transition and animation below uses one of them
+- DESIGN.md gains a Motion section: the tokens, the table of what moves and why, and what never moves
+
+### AC-2 Hero entrance, once
+
+**Given** a visitor loads `/`
+**Then:**
+- The headline rises 12px into place over ~500ms with `--ease-out`; its opacity never changes (no blank headline, no LCP delay)
+- The subcopy follows 80ms later and the CTAs 140ms later, each fading in while rising 8px
+- After the headline settles, the lime underline of "PROCESO A TODO" draws left to right (~400ms), across line breaks
+- The whole entrance ends under 1s, plays only on page load (not when scrolling back), and never blocks a click
+- With JavaScript off or a failed script, everything is visible (Hallmark gate 62)
+
+### AC-3 Hero fills the first screen on phones
+
+**Given** a viewport under 1024px wide
+**Then:**
+- The hero is at least the screen height under the header (`svh`), content centered as on desktop
+- The Builder photo starts below the first screen at 390×844 and 412×823
+- Mobile Lighthouse LCP element is the headline
+
+### AC-4 Press feedback
+
+**Then** buttons (`.btn`, including the email CTA) scale to 0.97 while pressed, in 160ms with `--ease-out`, and spring back when released
+
+### AC-5 Project card hover
+
+**Given** a device with a fine pointer that can hover
+**Then** the lime border of a Featured Systems card eases in over 150ms; the keyboard focus ring stays instant (Hallmark gate 15)
+
+### AC-6 Mobile menu entry
+
+**Given** a viewport under 768px
+**Then:**
+- Opening the menu fades the panel in while it moves down 8px, 200ms `--ease-out`
+- Closing it (toggle, link, Escape) is instant
+- Browsers without `@starting-style` open it instantly, as today
+
+### AC-7 Nav indicator
+
+**Then:**
+- The underline slides between links in 250ms with `--ease-in-out`
+- On page load it appears under the active link without animating
+
+### AC-8 Terminal cursor
+
+**Then:**
+- A block cursor follows "esperando conexión entrante...", blinks 5 times with a hard on/off step, then stays solid
+- It is decorative: hidden from screen readers
+
+### AC-9 Reduced motion
+
+**Given** the visitor prefers reduced motion
+**Then** nothing moves across the screen: no rise, no scale, no slide; fades may stay, the underline appears already drawn, the cursor stays solid
+
+### AC-10 Quality does not regress
+
+**Then:**
+- Lint, type-check, unit, e2e and Storybook build pass; e2e covers AC-2 to AC-9
+- Only `transform`, `opacity`, the underline's `background-size` and the card's `border-color` animate (border-color added at review, 2026-12-12); no `transition: all` (Hallmark 10a, 12, 15, 27, 62)
+- CLS stays at or under its current value; sections still fit at 1024×768, 1280×720, 1440×900 (P5)
+- Live Lighthouse: desktop 100 in all four; mobile performance median of 3 (system Chrome) 99 or more
+
+**Known gap:** loading `/#connect` slides the nav indicator through each section while the page scrolls there (scroll-driven active section, predates 11-motion).
 
 <!-- next feature entries are appended above this line -->
