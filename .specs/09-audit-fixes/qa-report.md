@@ -43,7 +43,7 @@ None.
 | 1 | AC-1 Margins at 390 / 768 / 1024 / 1280, shared left edge, no horizontal scroll at 320 | PASS |
 | 2 | AC-2 Toggle hit area ≥ 44×44 | PASS |
 | 3 | AC-3 Full-width panel; closes on link and Escape; focus back on toggle; no trap | PASS |
-| 4 | AC-4 Missing asset → 404 on preview; `Cache-Control` recorded | PASS (404 confirmed; `Cache-Control` not recorded) |
+| 4 | AC-4 Missing asset → 404 on preview; `Cache-Control` recorded | PASS (404 confirmed; `Cache-Control` recorded 2026-12-12: `public, max-age=0, must-revalidate`, after `1b911ee`) |
 | 5 | AC-5 Apex 200, `www` 308 (after owner's switch) | PASS — verified live 2026-12-12 |
 | 6 | AC-6 No animated scroll under reduced motion | PASS |
 | 7 | AC-7 No underline on CTAs, chips sized to text, footer links 24px and new tab | PASS |
