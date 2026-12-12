@@ -30,7 +30,7 @@ None.
 
 ## Notes / open items
 
-- **AC-4, second bullet not verified:** the `Cache-Control` of the 404 response was not recorded. The preview sits behind Vercel deployment protection, so it could not be read with `curl`; the owner confirmed the 404 in a browser. A real hashed asset keeping `immutable` and the SPA fallback on unknown page paths were not re-checked on the preview either.
+- **AC-4 met (2026-12-12):** the first build left the 404 with `cache-control: public, max-age=31536000, immutable` (`vercel.json` headers ignore the status). Fixed in `1b911ee` with phase-based `routes`, the long cache set only in `handle: hit`. Verified on a shared preview and then live: missing `/assets/` file 404 with `public, max-age=0, must-revalidate`; hashed asset 200 with `immutable`; `/` and an unknown path serve the site; favicon keeps its one-day cache; home page security headers identical to before.
 - **AC-5 met (2026-12-12):** after the owner switched the primary domain in Vercel, `https://fierrojota.com/` answers 200 without a redirect and `www.fierrojota.com` answers 308 to the apex, keeping the path. The repo side is covered by `canonical.test.ts`.
 - **AC-9, Lighthouse:** to be run on the live site after the push to `main`.
 - **AC-8 is local only:** `PRODUCT.md` and `.specs/README.md` are git-ignored; the corrections exist on the owner's machine and in no commit.

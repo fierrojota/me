@@ -16,7 +16,7 @@ Fixed the defects the 2026-12-10 audit of fierrojota.com found that Lighthouse d
 | AC-1 | Page side margins 16px / 24px, capped at 1280px, no horizontal scroll | ✓ |
 | AC-2 | Mobile menu toggle hit area ≥ 44×44 | ✓ |
 | AC-3 | Mobile menu spans the width, closes on link and Escape | ✓ (Escape only while focus is inside the menu) |
-| AC-4 | Missing `/assets/*` returns 404 | ✓ (404 confirmed on preview; its `Cache-Control` not recorded) |
+| AC-4 | Missing `/assets/*` returns 404 | ✓ (404 without `immutable`, verified live 2026-12-12 after `1b911ee`) |
 | AC-5 | One canonical origin, the apex | ✓ (apex 200, `www` 308 verified live 2026-12-12) |
 | AC-6 | Smooth scroll only without reduced-motion preference | ✓ |
 | AC-7 | Buttons, chips and footer links consistent | ✓ |
