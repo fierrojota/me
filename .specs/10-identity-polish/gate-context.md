@@ -27,3 +27,4 @@
 
 [FINISH] completed 2026-12-12
   → docs: feature README, architecture and feature docs, CHANGELOG, landing-page system spec amended (hero chip, card tags, Builder labels, chip width) and 10 ACs appended
+  ⚠ post-deploy 2026-12-12 — AC-9 mobile deviation accepted: performance 98 (LCP median 2.24s vs 1.58s); Builder photo became the mobile LCP element after the hero lost the chip; lazy loading removed from it; full-screen mobile hero or prerender left for later features

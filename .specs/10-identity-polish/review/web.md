@@ -24,7 +24,7 @@
 
 ## 6. Social card (AC-7)
 - [x] `apps/web/public/social-card.png` legible when shown at 600px wide
-- [ ] After deploy: link to https://fierrojota.com/ shows the card (LinkedIn Post Inspector or a chat)
+- [x] After deploy: link to https://fierrojota.com/ shows the card (LinkedIn Post Inspector or a chat) — owner confirmed in LinkedIn, 2026-12-12
 
 ## 7. Quality (AC-9)
 - [x] Sections fit without internal scroll at 1024×768, 1280×720, 1440×900

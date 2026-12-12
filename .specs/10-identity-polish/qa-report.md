@@ -25,7 +25,11 @@ Gate: green
 
 `review/web.md` sections 1–5 and 7 confirmed; section 6 PNG checked, platform preview pending deploy.
 
-## Pending after deploy
+## After deploy (2026-12-12)
 
-- AC-7: share preview on a platform (LinkedIn Post Inspector or a chat)
-- AC-9: live Lighthouse — desktop 100×4; mobile median of 3 (system Chrome) ≥ 99 with LCP ≤ 1579 ms baseline
+- AC-7: live `social-card.png` 200 `image/png`, 51 KB (apex 308 → www, then 200); owner confirmed the LinkedIn preview shows the card and the new title
+- AC-9 desktop: 100/100/100/100, LCP 0.42s
+- AC-9 mobile: **deviation.** Performance 98, 98, 98 (performance-only, system Chrome 158), LCP median 2.24s vs 1.58s baseline; accessibility, best practices and SEO 100. Observed LCP on the real network 0.57–0.61s.
+  - Cause: without the chip the mobile hero is ~50px shorter, so the Builder photo now shows in the first phone screen and, being larger than the headline, became the LCP element. React renders it after the JS loads, so the browser discovers it late; it was also `loading="lazy"`.
+  - Mitigation: `loading="lazy"` removed from the Builder photo (Hallmark gate 28a), worth ~100ms simulated in a local build.
+  - Accepted by the owner as a known deviation. Real fixes are out of this feature's scope: a full-screen mobile hero (layout, candidate for `11-motion`) or prerendering the HTML (own feature).
