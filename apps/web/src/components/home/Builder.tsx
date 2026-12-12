@@ -20,7 +20,9 @@ export function Builder() {
           srcSet={`${builderPhotoSmall} 512w, ${builderPhoto} 768w`}
           sizes="(max-width: 819px) 50vw, 493px"
           alt={t('builder.imageAlt')}
-          loading="lazy"
+          // Not lazy: on phones the photo shows in the first screen and is the
+          // largest element there, so lazy loading delayed the page's LCP
+          // (10-identity-polish, Hallmark gate 28a).
           decoding="async"
         />
       </div>
