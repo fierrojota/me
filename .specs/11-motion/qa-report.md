@@ -34,3 +34,18 @@ Gate: green
 
 - AC-3: met. The headline is the mobile LCP element in all three runs.
 - AC-10: met. Mobile median 100 (≥ 99), LCP median 1528ms. Desktop 100 in all four categories, LCP 380ms.
+
+## Cross-browser (2026-12-12, 0ba570d)
+
+The review left `:active` on iPhone Safari and the Connect observer in Firefox unverified (Chromium only).
+
+| Browser | e2e (47 tests) | Notes |
+|---|---|---|
+| Firefox (Playwright 153) | 47 / 47 | Includes the Connect cursor and the hero entrance |
+| Safari desktop (WebKit 26.5) | 45 / 47 | The 2 failures are nav clicks; see below |
+| iPhone 15 profile (WebKit) | 44 / 47 | The 3 failures are desktop-only tests; see below |
+
+- WebKit nav failures: Playwright treats content inside a closed `<details>` as hidden, so it will not click or find by role the desktop nav links. In WebKit the links render, a real mouse click on 03_CONECTAR lands Connect under the header, and Option+Tab walks all five links in order. Not a site bug.
+- iPhone failures: two tests click desktop nav links that live in the closed mobile menu, and one expects the card border transition, which is gated to `(hover: hover) and (pointer: fine)` on purpose.
+- Owner check on a real Mac (Safari + VoiceOver): the rotor lists the four nav links, and they render correctly.
+- Not covered: touch feel on a physical iPhone. The emulated profile shows the press scale works.
