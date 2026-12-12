@@ -20,3 +20,9 @@
 
 [QA] green 2026-12-12
   → automated checks pass; owner confirmed review/web.md 1–8; live Lighthouse pending deploy
+
+[REVIEW] approved 2026-12-12
+  → fresh-context Opus reviewer: 0 critical, 0 major, 8 minor; 7 fixed (3d59805), M5 predates the feature, recorded as a known gap
+
+[FINISH] completed 2026-12-12
+  → docs 4a50065; system spec landing-page amended (AC-13 mobile hero, reduced-motion note) and 11 entry appended with the /#connect known gap
