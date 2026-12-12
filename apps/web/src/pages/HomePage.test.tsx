@@ -169,16 +169,24 @@ describe('HomePage', () => {
       expect(screen.getByText(es.connect.status)).toBeInTheDocument();
     });
 
-    it('marks the section seen once half of it is on screen, so the status cursor blinks then', () => {
+    it('marks the section seen once the status line is fully on screen, so its cursor blinks then', () => {
       let notify: (entries: Partial<IntersectionObserverEntry>[]) => void = () => {};
+      let options: IntersectionObserverInit | undefined;
+      const observed: Element[] = [];
       const disconnect = vi.fn();
       vi.stubGlobal(
         'IntersectionObserver',
         class {
-          constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+          constructor(
+            callback: (entries: Partial<IntersectionObserverEntry>[]) => void,
+            init?: IntersectionObserverInit,
+          ) {
             notify = callback;
+            options = init;
           }
-          observe() {}
+          observe(el: Element) {
+            observed.push(el);
+          }
           disconnect = disconnect;
         },
       );
@@ -186,6 +194,8 @@ describe('HomePage', () => {
         const { container } = renderHomePage();
         const section = container.querySelector('#connect') as HTMLElement;
         expect(section).not.toHaveAttribute('data-seen');
+        expect(observed).toEqual([screen.getByText(es.connect.status)]);
+        expect(options?.threshold).toBe(1);
         act(() => notify([{ isIntersecting: false }]));
         expect(section).not.toHaveAttribute('data-seen');
         act(() => notify([{ isIntersecting: true }]));

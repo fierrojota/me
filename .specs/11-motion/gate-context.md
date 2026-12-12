@@ -13,3 +13,10 @@
 
 [TASK PLAN] approved 2026-12-12
   → 7 tasks in 1 layer (ui), 10 ACs covered, none uncovered
+  ⚠ smoke check ui 2026-12-12 — committed under the plan approval; agent checked six frames of the hero entrance, the phone first screen and P5 fit in a local browser; owner manual check pending (review/web.md)
+
+[BUILD] completed 2026-12-12
+  → layers: ui ✓ (bf9939b)
+
+[QA] green 2026-12-12
+  → automated checks pass; owner confirmed review/web.md 1–8; live Lighthouse pending deploy

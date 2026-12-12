@@ -187,7 +187,7 @@ Settled in 10-identity-polish (Hallmark v2.0.0 polish pass). Each rule names the
 
 Settled in 11-motion with Emil Kowalski's skills (`find-animation-opportunities`, `choreograph`). Every movement names its purpose; everything else stays still. CSS only, no library.
 
-**Tokens:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for things entering or responding to the user; `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` for things already on screen moving somewhere else. Only `transform` and `opacity` animate (the hero underline's `background-size` is the one exception, once, 400ms). Never `transition: all`, never bounce.
+**Tokens:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for things entering or responding to the user; `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` for things already on screen moving somewhere else. Only `transform` and `opacity` animate, with two exceptions: the hero underline's `background-size` (once, 400ms) and the project cards' `border-color` (150ms, hover only). Never `transition: all`, never bounce.
 
 | Where | Motion | Purpose |
 |---|---|---|

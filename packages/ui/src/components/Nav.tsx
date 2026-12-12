@@ -19,6 +19,9 @@ export function Nav({ brand, links, cta, menuLabel = 'Menu', activeTo }: NavProp
   // first placement appears in place instead of growing from zero (11-motion
   // AC-7). The transition class is added on the following frame.
   const [ready, setReady] = useState(false);
+  // Scheduled once; a ref, not a dependency, so adding the class does not
+  // re-run the measuring effect in the same commit.
+  const readyScheduled = useRef(false);
 
   useLayoutEffect(() => {
     // NavLink's own isActive/aria-current always fires "page" for hash-only
@@ -39,16 +42,22 @@ export function Nav({ brand, links, cta, menuLabel = 'Menu', activeTo }: NavProp
       const wrapRect = wrap.getBoundingClientRect();
       const linkRect = activeLink.getBoundingClientRect();
       setIndicator({ x: linkRect.left - wrapRect.left, width: linkRect.width });
-      if (!ready) frame = requestAnimationFrame(() => setReady(true));
+      if (!readyScheduled.current) {
+        readyScheduled.current = true;
+        frame = requestAnimationFrame(() => setReady(true));
+      }
     };
     let frame = 0;
     measure();
     window.addEventListener('resize', measure);
     return () => {
       window.removeEventListener('resize', measure);
-      cancelAnimationFrame(frame);
+      if (frame) {
+        cancelAnimationFrame(frame);
+        readyScheduled.current = false;
+      }
     };
-  }, [activeTo, links, ready]);
+  }, [activeTo, links]);
 
   return (
     <nav className="nav">

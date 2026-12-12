@@ -72,7 +72,7 @@ again (closes the 10-identity-polish AC-9 deviation). No animation library (P1, 
 
 **Then:**
 - Lint, type-check, unit, e2e and Storybook build pass; e2e covers AC-2 to AC-9
-- Only `transform`, `opacity` and the underline's `background-size` animate; no `transition: all` (Hallmark 10a, 12, 15, 27, 62)
+- Only `transform`, `opacity`, the underline's `background-size` and the card's `border-color` animate (border-color added at review, 2026-12-12); no `transition: all` (Hallmark 10a, 12, 15, 27, 62)
 - CLS stays at or under its current value; sections still fit at 1024×768, 1280×720, 1440×900 (P5)
 - Live Lighthouse: desktop 100 in all four; mobile performance median of 3 (system Chrome) 99 or more
 

@@ -93,6 +93,15 @@
   background-size: 100% 0.06em;
 }
 
+/* Forced colors drop background images, so the phrase would lose its only
+   emphasis; fall back to a real underline there. */
+@media (forced-colors: active) {
+  .hero__highlight {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+}
+
 /* On phones the hero fills the first screen too, so the headline (not the
    Builder photo) is the largest thing on it: the page's LCP (11-motion AC-3). */
 @media (max-width: 1023px) {
@@ -104,8 +113,9 @@
 /* Hero entrance, once on load (11-motion DD-2). Lead: the headline rises and
    never fades, it is the LCP element. Support: subcopy then both CTAs, with
    shrinking gaps (100ms, 80ms). Decoration: the underline draws as the
-   headline settles. Ends at 850ms. Pure CSS with fill-mode both, so it needs
-   no script to end visible. */
+   headline settles. Ends at 850ms. Pure CSS; fill-mode backwards holds the
+   start state through each delay and leaves no transform behind afterwards
+   (so no lasting stacking context), and no script is needed to end visible. */
 @keyframes hero-rise {
   from { transform: translateY(12px); }
 }
@@ -124,20 +134,20 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hero__headline {
-    animation: hero-rise 600ms var(--ease-out) both;
+    animation: hero-rise 600ms var(--ease-out) backwards;
   }
 
   .hero__subcopy {
-    animation: hero-fade-rise 500ms var(--ease-out) 100ms both;
+    animation: hero-fade-rise 500ms var(--ease-out) 100ms backwards;
   }
 
   .hero__ctas {
     --rise: 6px;
-    animation: hero-fade-rise 500ms var(--ease-out) 180ms both;
+    animation: hero-fade-rise 500ms var(--ease-out) 180ms backwards;
   }
 
   .hero__highlight {
-    animation: hero-underline 400ms var(--ease-out) 450ms both;
+    animation: hero-underline 400ms var(--ease-out) 450ms backwards;
   }
 }
 
@@ -145,7 +155,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__subcopy,
   .hero__ctas {
-    animation: hero-fade 300ms var(--ease-out) both;
+    animation: hero-fade 300ms var(--ease-out) backwards;
   }
 }
 

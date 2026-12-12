@@ -45,10 +45,17 @@ test.describe('hero entrance (AC-2)', () => {
     expect(Math.round(Math.max(...ends) * 1000)).toBeLessThanOrEqual(850);
   });
 
-  test('the underline ends fully drawn and the CTAs are clickable', async ({ page }) => {
+  test('the underline ends fully drawn', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(1000);
     expect((await style(page, '.hero__highlight')).backgroundSize.startsWith('100%')).toBe(true);
+  });
+
+  test('a CTA clicked during the entrance works', async ({ page }) => {
+    await page.goto('/');
+    expect(
+      await page.locator('.hero__ctas').evaluate((el) => el.getAnimations().some((a) => a.playState === 'running')),
+    ).toBe(true);
     await page.getByRole('link', { name: 'INICIALIZAR_VER_SISTEMAS' }).click();
     await expect(page.locator('#featured-systems')).toBeInViewport();
   });
@@ -103,11 +110,25 @@ test.describe('mobile menu (AC-6)', () => {
     await page.locator('.nav__toggle').click();
     expect((await style(page, '.nav__collapsible')).animationName).toBe('nav-panel-in');
     await page.keyboard.press('Escape');
-    await expect(page.locator('.nav__collapsible')).toBeHidden();
+    await expect(page.locator('.nav__collapsible')).toBeHidden({ timeout: 50 });
   });
 });
 
 test.describe('nav indicator (AC-7)', () => {
+  test('does not animate into place on load', async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { indicatorRuns: number }).indicatorRuns = 0;
+      document.addEventListener('transitionrun', (event) => {
+        if ((event.target as Element).classList?.contains('nav__indicator')) {
+          (window as unknown as { indicatorRuns: number }).indicatorRuns += 1;
+        }
+      });
+    });
+    await page.goto('/');
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => (window as unknown as { indicatorRuns: number }).indicatorRuns)).toBe(0);
+  });
+
   test('slides with a 250ms transition once placed', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.nav__indicator')).toHaveClass(/nav__indicator--ready/);
@@ -126,6 +147,16 @@ test.describe('terminal cursor (AC-8)', () => {
     const cursor = await style(page, '.connect__status', '::after');
     expect(cursor.animationName).toBe('cursor-blink');
     expect(cursor.animationIterationCount).toBe('5');
+  });
+
+  test('is invisible to screen readers: the line reads as its text only', async ({ page }) => {
+    await page.goto('/');
+    expect((await style(page, '.connect__status', '::after')).animationName).toBe('none');
+    const content = await page
+      .locator('.connect__status')
+      .evaluate((el) => getComputedStyle(el, '::after').content);
+    expect(content).toBe('""');
+    await expect(page.locator('.connect__status')).toMatchAriaSnapshot('- paragraph: esperando conexión entrante...');
   });
 });
 

@@ -5,22 +5,25 @@ import { useTranslation } from 'react-i18next';
 export function Connect() {
   const { t } = useTranslation('home');
   const sectionRef = useRef<HTMLElement>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
 
-  // Marks the section seen the first time half of it is on screen, so the
-  // status cursor blinks when someone is there to see it (11-motion AC-8).
-  // Without IntersectionObserver the cursor simply stays solid.
+  // Marks the section seen the first time the status line is fully on screen,
+  // so its cursor blinks when someone is there to see it (11-motion AC-8).
+  // Watching the line, not the section: on phones half the section is on
+  // screen well before the line is.
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || typeof IntersectionObserver === 'undefined') return;
+    const status = statusRef.current;
+    if (!section || !status) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         section.dataset.seen = '';
         observer.disconnect();
       },
-      { threshold: 0.5 },
+      { threshold: 1 },
     );
-    observer.observe(section);
+    observer.observe(status);
     return () => observer.disconnect();
   }, []);
 
@@ -41,7 +44,7 @@ export function Connect() {
             <a href="mailto:connect@fierrojota.com" className="btn btn--primary">
               {t('connect.email')}
             </a>
-            <p className="connect__status text-label-sm">{t('connect.status')}</p>
+            <p className="connect__status text-label-sm" ref={statusRef}>{t('connect.status')}</p>
           </div>
         </div>
       </div>
