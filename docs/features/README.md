@@ -9,3 +9,4 @@ A catalog of all shipped features and what they enable.
 | [Design Polish](04-design-polish.md) | Rebuilds the homepage with real project data, full-screen navigation, bilingual support, and a working contact section | 2026-07-29 |
 | [Brand alignment](07-brand-alignment.md) | Makes the site Spanish only, states the author's positioning, and links the YouTube channel | 2026-10-09 |
 | [Audit fixes](09-audit-fixes.md) | Fixes screen-edge margins, the phone menu, reduced-motion scrolling and stale cached files found in a site audit | 2026-12-11 |
+| [Identity polish](10-identity-polish.md) | Removes template-looking badges, tags and punctuation, aligns the project grid and adds a share preview card | 2026-12-12 |

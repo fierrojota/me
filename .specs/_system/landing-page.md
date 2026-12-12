@@ -2,7 +2,7 @@
 
 > Source of truth for the current behavior of this domain.
 > Auto-updated by `/j-flow-finish`. Do not edit manually outside of a finish run.
-> Last updated: 2026-12-11 by feature `09-audit-fixes`
+> Last updated: 2026-12-12 by feature `10-identity-polish`
 
 ## Behaviors
 
@@ -33,7 +33,7 @@
 **Given** a visitor loads `/`
 **When** the hero section renders
 **Then:**
-- Status chip renders (Spanish copy since 07-brand-alignment): `[ STATUS: HIGH_PERFORMANCE_LOGIC ]` → `[ ESTADO: LOGICA_DE_ALTO_RENDIMIENTO ]`
+- ~~Status chip renders (Spanish copy since 07-brand-alignment): `[ STATUS: HIGH_PERFORMANCE_LOGIC ]` → `[ ESTADO: LOGICA_DE_ALTO_RENDIMIENTO ]`~~ _(removed by 10-identity-polish AC-1: the hero opens on the headline)_
 - Headline renders with the "HIGH PERFORMANCE." phrase in lime with underline, rest in default text color
 - Subcopy paragraph renders below headline
 - Primary CTA (`INITIALIZE_VIEW_SYSTEMS`) and secondary CTA (`WHO_IS_THE_BUILDER?`) render per Button primitive variants
@@ -48,7 +48,7 @@
 - The `CURRENT_ROLE` fact's company name renders as "Fz Sports" and is a link to `https://www.fzsports.com/` (opens in a new tab, `rel="noopener noreferrer"`)
 - Role/specialization/philosophy/quote/stat content is sourced from a local, typed data module (mirrors AC-4's data-driven pattern)
 - Pull-quote renders below the list
-- Two stat cards render (`01_PRACTICE` / `CLEAN_ARCH`, `02_VELOCITY` / `INNOVATION`) using the Card primitive
+- Two stat cards render (`01_PRACTICE` / `CLEAN_ARCH`, `02_VELOCITY` / `INNOVATION`) using the Card primitive _(10-identity-polish AC-2: no label chip; title and body only; no label over the photo either)_
 - The whole section content (image + text column together) renders inside one bordered frame
 - On desktop (≥1024px), the image column and text column match each other's height; the text column's content is vertically centered within that shared height
 
@@ -58,10 +58,10 @@
 **When** the section renders
 **Then:**
 - Section heading + subcopy render, plus `OPEN_GITHUB [ALL]` link
-- Projects render from a data source (array of project objects: `id`, `tag`, `title`, `description`, `imageAlt`, `weight`, `url`, optional `image`) — not hardcoded per-card JSX
+- Projects render from a data source (array of project objects: `id`, `title`, `description`, `imageAlt`, `weight`, `url`, optional `image`) — not hardcoded per-card JSX
 - Project list reflects the author's real public repositories at `github.com/fierrojota`
 - Each project's card area is exactly proportional to its `weight` relative to the sum of all weights currently in the list — recomputes automatically for any number of projects: equal weight → equal area, a dominant weight → proportionally larger area, always tiling the section's full space with no gaps
-- Each card shows a tag chip, title, and description text
+- Each card shows a title and description text _(10-identity-polish AC-2: the tag chip is gone; the description names the type)_
 - Each project has a `url` field — clicking anywhere on the card navigates to that `url`, opening in a new tab
 
 ### AC-5 — Connect
@@ -159,8 +159,8 @@
 **Given** a visitor loads `/`
 **When** the Hero renders
 **Then:**
-- Headline and subcopy express: "El ingeniero que le pone proceso a todo — al código y a la vida", keeping the existing prefix/highlight/suffix headline structure (highlight in lime with underline)
-- The STATUS chip and both CTAs keep their current terminal-style wording and behavior
+- Headline and subcopy express: "El ingeniero que le pone proceso a todo — al código y a la vida" _(10-identity-polish AC-1: a colon replaces the dash)_, keeping the existing prefix/highlight/suffix headline structure (highlight in lime with underline)
+- ~~The STATUS chip and~~ Both CTAs keep their current terminal-style wording and behavior _(status chip removed by 10-identity-polish)_
 - No claim of availability for hire or services
 
 ### AC-4 — Builder bio reflects the published bio
@@ -270,7 +270,7 @@
 **When** buttons, chips and footer links render
 **Then:**
 - Buttons rendered as links show no text underline in any state
-- Chips in project cards size to their content, as in the Builder section
+- ~~Chips in project cards size to their content, as in the Builder section~~ _(superseded by 10-identity-polish AC-2: no chips on the landing)_
 - Footer links have a hit area at least 24px tall
 - GitHub, LinkedIn and YouTube footer links all open in a new tab with `rel="noopener noreferrer"`; the email link does not
 
@@ -290,5 +290,71 @@
 - All pass
 - e2e covers AC-1 (at 390, 1024 and 1280px), AC-2 and AC-3
 - Lighthouse scores on the live site do not drop below today's 100/100/100/100
+
+### 10-identity-polish — Identity polish: no eyebrows or tags, plain punctuation, label tracking, card alignment, social card (2026-12-12)
+
+### AC-1 Hero opens on the headline
+
+**Given** the home page at any width
+**Then:**
+- No status chip above the headline
+- Headline reads "EL INGENIERO QUE LE PONE PROCESO A TODO: AL CÓDIGO Y A LA VIDA." (colon replaces the em dash)
+- The lime phrase "PROCESO A TODO" stays, once, in the hero only (declared signature, gate 38iii waived)
+
+### AC-2 No eyebrows or category tags
+
+**Then:**
+- Project cards show no tag above the title ([ SKILL ], [ FRAMEWORK ], [ HERRAMIENTAS_CLI ], [ WEB ]); each description already names the type
+- Builder photo shows no "[ IMAGEN_FUENTE_01 ]" label
+- Builder stat cards show no "01_PRÁCTICA" / "02_VELOCIDAD" label; title and body stay
+
+### AC-3 Plain punctuation, no emoji
+
+**Then:**
+- No visible copy joins items with middle dots; lists use commas (STACK, OFFLINE, PILARES lines; j-flow and me descriptions)
+- No em or en dash in visible copy (hero, Featured Systems subcopy, j-flow and me descriptions)
+- No emoji (OFFLINE line ends "Entreno básquetbol")
+- Every changed line is listed before/after in the review guide
+
+### AC-4 Labels
+
+**Then:**
+- Controls (nav links, buttons, footer links, "ABRIR_GITHUB [TODOS]") may stay uppercase, letter-spacing 0.04em or less
+- Non-control text at 15px or under is sentence case and untracked: the Connect status reads "esperando conexión entrante..."
+
+### AC-5 Featured Systems alignment
+
+**Given** a viewport 1024px or wider
+**Then** the first card's left edge lines up with the section heading's left edge (today 12px in)
+
+### AC-6 Layout hygiene (no visible change)
+
+**Then:**
+- Full-height sections use `svh`, not `vh`
+- `html` and `body` clip horizontal overflow; still no horizontal scroll 320 to 1920px
+- Padding, margin and gap values equal to an existing spacing token use the token; off-scale values stay and are listed
+- Screenshots at 1440×900 before and after differ only where AC-1 to AC-5 say
+
+### AC-7 Social card
+
+**Given** a link to https://fierrojota.com/ shared on LinkedIn, X, WhatsApp or Slack
+**Then:**
+- It shows a 1200×630 card: navy ground, wordmark, the headline, lime accent, no photo
+- `og:image` is an absolute apex URL with width, height and alt; `twitter:card` is `summary_large_image`
+- The image is under 300 KB and its text is legible at 600px wide
+
+### AC-8 DESIGN.md records the polish
+
+**Then** DESIGN.md states: no eyebrows or tags over cards; no middle-dot joins, dashes or emoji in copy;
+label tracking 0.04em or less on uppercase controls, non-control labels sentence case;
+the lime hero phrase as the only highlighted phrase; mono as the voice of controls; the nav shape as chosen
+
+### AC-9 Quality does not regress
+
+**Then:**
+- Lint, type-check, unit, e2e and Storybook build pass; e2e covers AC-1 to AC-5
+- Sections still fit without internal scroll at 1024×768, 1280×720, 1440×900 (P5)
+- Lighthouse on the live site: desktop 100 in all four; mobile median of 3 runs with the same browser
+  is 99 or more, LCP no worse than the median measured the same way before deploy
 
 <!-- next feature entries are appended above this line -->

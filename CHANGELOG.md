@@ -8,9 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- [10-identity-polish] Social card: 1200×630 `social-card.png` with `og:image` size and alt, and `twitter:card` `summary_large_image`
 - [07-brand-alignment] YouTube channel link in the Connect footer
 
 ### Changed
+- [10-identity-polish] Hallmark polish pass: no status chip over the hero, no tag chips on project cards, no labels on the Builder photo or stats; lists use commas instead of middle dots; no dashes or emoji in visible copy, the page title, `og:title`, `llms.txt` or the manifest; label tracking 0.04em on uppercase controls and none on small text; Connect status in lowercase
+- [10-identity-polish] DESIGN.md gains a Voice & copy section with the rules above
 - [domain-migration] Site moves from `jotafierro.me` to `fierrojota.com` (ADR-0018 in rumbo): canonical, Open Graph, `robots.txt`, `sitemap.xml`, `llms.txt`, header/footer wordmark, contact email (`connect@fierrojota.com`) and GitHub/LinkedIn links to the `fierrojota` handle
 - [domain-migration] Featured systems: AURA card replaced by `now` (video 1 thumbnail, links to the video); AURA assets removed
 - [07-brand-alignment] Site is Spanish-only: language forced via i18next `lng`, header language toggle hidden (EN locale and the `LanguageToggle` primitive stay in the repo, unused)
@@ -21,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [07-brand-alignment] Unused `lib/quarter.ts` (the availability-quarter text it fed is gone)
 
 ### Fixed
+- [10-identity-polish] Featured Systems cards line up with the section heading at 1024px and up (were 12px in on both sides)
+- [10-identity-polish] Full-height sections use `svh`; `html` and `body` clip sideways overflow
 - [09-audit-fixes] Page content keeps 16px side margins on phones and 24px from 768px up, instead of touching the viewport edge between 1024px and 1328px
 - [09-audit-fixes] Mobile menu: 44×44 toggle, panel spans the full width, and the menu closes when a link is chosen or Escape is pressed
 - [09-audit-fixes] Missing files under `/assets/` return 404 instead of `index.html` with a one-year immutable cache
