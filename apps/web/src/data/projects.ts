@@ -24,8 +24,10 @@ export type Project = {
   image?: { src: string; srcSmall: string; srcTiny: string; width: number; height: number };
 };
 
-// Weights for five cards: spec-kit takes the full-height left column, NOW the
-// top of the right side, and the other three share the bottom row.
+// Weights for five cards: spec-kit takes the full-height left column (~42% of
+// the area); NOW and J-FLOW share the top row on the right, SUPERCLEAN and ME
+// the bottom row. Found by an in-browser search so every card's text fits at
+// 1024x768, 1280x720, 1440x900 and 1920x1080 (CONSTITUTION P5).
 // Order: spec-kit > now > j-flow > superclean > me.
 export const projects: Project[] = [
   {
@@ -33,7 +35,7 @@ export const projects: Project[] = [
     title: 'featuredSystems.now.title',
     description: 'featuredSystems.now.description',
     imageAlt: 'featuredSystems.now.imageAlt',
-    weight: 1200, // flagship skill, second cell in the desktop treemap
+    weight: 700, // flagship skill, second cell in the desktop treemap
     url: 'https://youtu.be/utNbTEwnnLc', // the card is the video's thumbnail, so it opens the video
     image: { src: nowLarge, srcSmall: nowSmall, srcTiny: nowTiny, width: 1376, height: 768 },
   },
@@ -42,7 +44,7 @@ export const projects: Project[] = [
     title: 'featuredSystems.jFlow.title',
     description: 'featuredSystems.jFlow.description',
     imageAlt: 'featuredSystems.jFlow.imageAlt',
-    weight: 500,
+    weight: 550,
     url: 'https://github.com/fierrojota/j-flow',
     image: { src: jFlowLarge, srcSmall: jFlowSmall, srcTiny: jFlowTiny, width: 1376, height: 768 },
   },
@@ -51,7 +53,7 @@ export const projects: Project[] = [
     title: 'featuredSystems.specKitFinanzas.title',
     description: 'featuredSystems.specKitFinanzas.description',
     imageAlt: 'featuredSystems.specKitFinanzas.imageAlt',
-    weight: 2000, // the repo behind the YouTube series; the biggest cell
+    weight: 1600, // the repo behind the YouTube series; the biggest cell
     url: 'https://github.com/fierrojota/spec-kit-finanzas',
     image: { src: specKitLarge, srcSmall: specKitSmall, srcTiny: specKitTiny, width: 1376, height: 768 },
   },
@@ -60,7 +62,7 @@ export const projects: Project[] = [
     title: 'featuredSystems.superclean.title',
     description: 'featuredSystems.superclean.description',
     imageAlt: 'featuredSystems.superclean.imageAlt',
-    weight: 400,
+    weight: 500,
     url: 'https://github.com/fierrojota/superclean',
     image: { src: supercleanLarge, srcSmall: supercleanSmall, srcTiny: supercleanTiny, width: 1376, height: 768 },
   },
@@ -69,7 +71,7 @@ export const projects: Project[] = [
     title: 'featuredSystems.me.title',
     description: 'featuredSystems.me.description',
     imageAlt: 'featuredSystems.me.imageAlt',
-    weight: 350,
+    weight: 450,
     url: 'https://github.com/fierrojota/me',
     image: { src: meLarge, srcSmall: meSmall, srcTiny: meTiny, width: 1376, height: 768 },
   },
