@@ -32,5 +32,5 @@ all of it       under prefers-reduced-motion: no-preference; fades only under re
 
 ## Known gaps
 
-- Loading `/#connect` slides the indicator through each section while the page scrolls (scroll-driven active section, predates this feature).
+- ~~Loading `/#connect` slides the indicator through each section while the page scrolls.~~ Fixed 2026-12-12: `HomePage` makes the first hash jump instant in a layout effect, before the header's active-section effect runs.
 - `background-size` is not composite-only; it runs once for 400ms over one phrase.

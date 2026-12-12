@@ -115,8 +115,8 @@ test.describe('mobile menu (AC-6)', () => {
 });
 
 test.describe('nav indicator (AC-7)', () => {
-  test('does not animate into place on load', async ({ page }) => {
-    await page.addInitScript(() => {
+  const countIndicatorRuns = (page: Page) =>
+    page.addInitScript(() => {
       (window as unknown as { indicatorRuns: number }).indicatorRuns = 0;
       document.addEventListener('transitionrun', (event) => {
         if ((event.target as Element).classList?.contains('nav__indicator')) {
@@ -124,9 +124,35 @@ test.describe('nav indicator (AC-7)', () => {
         }
       });
     });
+  const indicatorRuns = (page: Page) =>
+    page.evaluate(() => (window as unknown as { indicatorRuns: number }).indicatorRuns);
+
+  test('does not animate into place on load', async ({ page }) => {
+    await countIndicatorRuns(page);
     await page.goto('/');
     await page.waitForTimeout(1200);
-    expect(await page.evaluate(() => (window as unknown as { indicatorRuns: number }).indicatorRuns)).toBe(0);
+    expect(await indicatorRuns(page)).toBe(0);
+  });
+
+  test('loading a section link lands there at once, with the indicator already under it', async ({ page }) => {
+    await countIndicatorRuns(page);
+    await page.goto('/#connect');
+    await page.waitForTimeout(1200);
+    await expect(page.locator('#connect')).toBeInViewport({ ratio: 0.5 });
+    await expect(page.locator('.nav__link[aria-current="page"]')).toHaveAttribute('href', '/#connect');
+    expect(await indicatorRuns(page)).toBe(0);
+  });
+
+  test('a nav click still scrolls smoothly', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(1000);
+    await page.locator('.nav__link[href="/#connect"]').click();
+    await page.waitForTimeout(100);
+    const midway = await page.evaluate(() => window.scrollY);
+    await expect(page.locator('#connect')).toBeInViewport({ ratio: 0.5 });
+    const end = await page.evaluate(() => window.scrollY);
+    expect(midway).toBeGreaterThan(0);
+    expect(midway).toBeLessThan(end);
   });
 
   test('slides with a 250ms transition once placed', async ({ page }) => {

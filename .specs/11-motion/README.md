@@ -19,7 +19,7 @@ CSS-only motion with a purpose for each movement, picked with Emil Kowalski's sk
 | AC-4 | Press scale 0.97, 160ms | ✓ |
 | AC-5 | Card border eases in on hover, focus ring instant | ✓ |
 | AC-6 | Mobile menu entry 200ms, instant close | ✓ |
-| AC-7 | Nav indicator 250ms, no animation on load | ✓ (known gap: `/#connect` load) |
+| AC-7 | Nav indicator 250ms, no animation on load | ✓ (`/#connect` load gap fixed after release, 2026-12-12) |
 | AC-8 | Cursor blinks five times once seen, hidden from screen readers | ✓ |
 | AC-9 | Reduced motion: nothing moves | ✓ |
 | AC-10 | Quality gates and Lighthouse | ✓; live Lighthouse after deploy |
