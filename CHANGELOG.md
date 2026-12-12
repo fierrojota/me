@@ -8,11 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Featured systems: `spec-kit-finanzas` card (the repo behind the YouTube series "Del prototipo a una app real", with the video 4 thumbnail), ranked below `j-flow`; card weights retuned so the smallest cell still fits its text at 1024×768 and 1280×720; `llms.txt` lists it
 - [11-motion] Motion: `--ease-out` and `--ease-in-out` tokens; one-time hero entrance (headline rises, subcopy and CTAs follow at 100 and 180ms, lime underline draws, all done by 850ms); buttons scale to 0.97 when pressed; project card borders ease in on hover; mobile menu slides in on open and closes instantly; nav indicator slides between links without animating on load; Connect status cursor blinks five times once seen. Reduced-motion variants for all of it; DESIGN.md gains a Motion section
 - [10-identity-polish] Social card: 1200×630 `social-card.png` with `og:image` size and alt, and `twitter:card` `summary_large_image`
 - [07-brand-alignment] YouTube channel link in the Connect footer
 
 ### Changed
+- Builder stats state what the site and the channel can show: `SPEC_ANTES_QUE_CÓDIGO` (every change goes through spec, plan, tests and review; the process is public) and `DEL_PROTOTIPO_A_APP_REAL` (the Spec Kit series on YouTube), replacing the generic clean-architecture and innovation claims
 - [11-motion] Hero fills the first screen on phones too, so the headline, not the Builder photo, is the mobile LCP element
 - [10-identity-polish] Hallmark polish pass: no status chip over the hero, no tag chips on project cards, no labels on the Builder photo or stats; lists use commas instead of middle dots; no dashes or emoji in visible copy, the page title, `og:title`, `llms.txt` or the manifest; label tracking 0.04em on uppercase controls and none on small text; Connect status in lowercase
 - [10-identity-polish] DESIGN.md gains a Voice & copy section with the rules above

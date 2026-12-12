@@ -83,6 +83,10 @@ describe('HomePage', () => {
       expect(screen.getByText(es.builder.quote)).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.builder.stat1Title })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.builder.stat2Title })).toBeInTheDocument();
+      // Literal copy: each stat states something the site or the channel can show (CONSTITUTION P6).
+      expect(screen.getByRole('heading', { name: 'SPEC_ANTES_QUE_CÓDIGO' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'DEL_PROTOTIPO_A_APP_REAL' })).toBeInTheDocument();
+      expect(screen.getByText(/con Spec Kit, cómo llevo un prototipo a una app real/)).toBeInTheDocument();
     });
 
     it('shows no label over the photo or the stat cards', () => {
@@ -100,17 +104,18 @@ describe('HomePage', () => {
   });
 
   describe('AC-4 — Featured Systems', () => {
-    it('renders the OPEN_GITHUB link and all 4 project cards, with no tag over them', () => {
+    it('renders the OPEN_GITHUB link and all 5 project cards, with no tag over them', () => {
       renderHomePage();
       expect(screen.getByRole('link', { name: es.featuredSystems.githubLink })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.featuredSystems.now.title })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: es.featuredSystems.specKitFinanzas.title })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.featuredSystems.jFlow.title })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.featuredSystems.superclean.title })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.featuredSystems.me.title })).toBeInTheDocument();
       expect(document.querySelector('#featured-systems .chip')).toBeNull();
     });
 
-    it('sizes the desktop treemap by weight (now > j-flow > superclean > me)', () => {
+    it('sizes the desktop treemap by weight (now > j-flow > spec-kit-finanzas > superclean > me)', () => {
       renderHomePage();
       const area = (title: string) => {
         const cell = screen.getByRole('heading', { name: title }).closest('.project-card-cell')! as HTMLElement;
@@ -120,7 +125,8 @@ describe('HomePage', () => {
         );
       };
       expect(area(es.featuredSystems.now.title)).toBeGreaterThan(area(es.featuredSystems.jFlow.title));
-      expect(area(es.featuredSystems.jFlow.title)).toBeGreaterThan(area(es.featuredSystems.superclean.title));
+      expect(area(es.featuredSystems.jFlow.title)).toBeGreaterThan(area(es.featuredSystems.specKitFinanzas.title));
+      expect(area(es.featuredSystems.specKitFinanzas.title)).toBeGreaterThan(area(es.featuredSystems.superclean.title));
       expect(area(es.featuredSystems.superclean.title)).toBeGreaterThan(area(es.featuredSystems.me.title));
     });
 
@@ -135,6 +141,10 @@ describe('HomePage', () => {
       const jFlowImg = screen.getByRole('img', { name: es.featuredSystems.jFlow.imageAlt });
       expect(jFlowImg).toHaveAttribute('src', projectById('jFlow').image!.src);
       expect(jFlowImg.getAttribute('srcset')).toContain(projectById('jFlow').image!.srcSmall);
+      expect(screen.getByRole('img', { name: es.featuredSystems.specKitFinanzas.imageAlt })).toHaveAttribute(
+        'src',
+        projectById('specKitFinanzas').image!.src,
+      );
       expect(screen.getByRole('img', { name: es.featuredSystems.superclean.imageAlt })).toHaveAttribute(
         'src',
         projectById('superclean').image!.src,

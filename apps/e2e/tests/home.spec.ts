@@ -31,24 +31,24 @@ test.describe('Home page', () => {
     await page.locator('#the-builder').scrollIntoViewIfNeeded();
 
     await expect(page.locator('.builder__image')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'ARQUITECTURA_LIMPIA' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'INNOVACIÓN' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'SPEC_ANTES_QUE_CÓDIGO' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'DEL_PROTOTIPO_A_APP_REAL' })).toBeVisible();
   });
 
-  test('all 4 project cards render as links with titles (AC-4)', async ({ page }) => {
+  test('all 5 project cards render as links with titles (AC-4)', async ({ page }) => {
     await page.goto('/');
     await page.locator('#featured-systems').scrollIntoViewIfNeeded();
 
     const cards = page.locator('.project-card-cell');
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(5);
 
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       expect(await cards.nth(i).evaluate((el) => el.tagName)).toBe('A');
     }
 
     // Exact heading match — a substring match on 'ME' would also hit
     // words like "developMEnt" in a card's description.
-    const titles = ['NOW', 'J-FLOW', 'SUPERCLEAN', 'ME'];
+    const titles = ['NOW', 'J-FLOW', 'SPEC-KIT-FINANZAS', 'SUPERCLEAN', 'ME'];
     for (const title of titles) {
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
     }

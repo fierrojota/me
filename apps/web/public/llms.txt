@@ -22,6 +22,7 @@ Los artefactos del proceso son lo esencial, no un efecto secundario: están en
 
 - [now](https://youtu.be/utNbTEwnnLc): nació del video 1 del canal. Skill de Claude Code que responde «¿qué hago ahora?» en 3 líneas. Template: https://github.com/fierrojota/now-skill-demo
 - [j-flow](https://github.com/fierrojota/j-flow): framework de Spec-Driven Development con gates, distribuido como plugin de Claude Code.
+- [spec-kit-finanzas](https://github.com/fierrojota/spec-kit-finanzas): app de finanzas personales construida con Spec Kit y Claude Code. Es el repo de la serie de YouTube «Del prototipo a una app real».
 - [superclean](https://github.com/fierrojota/superclean): utilidad de línea de comandos para limpiar cachés, logs y basura del sistema en macOS.
 - [me](https://github.com/fierrojota/me): el código de este sitio, con sus specs e historial de revisiones.
 

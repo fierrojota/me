@@ -28,10 +28,10 @@
     "factHuman": "> OFFLINE: Husband, father of two daughters, I play basketball",
     "factPillars": "> PILLARS: Engineering and career, life under construction, library",
     "quote": "\"Everything you see here I build between 5:30 and 9:30 AM, before the day starts. Process in code, process in life.\"",
-    "stat1Title": "CLEAN_ARCH",
-    "stat1Body": "Rigorous TDD and SOLID implementation patterns.",
-    "stat2Title": "INNOVATION",
-    "stat2Body": "Constant iteration on emerging tech stacks."
+    "stat1Title": "SPEC_BEFORE_CODE",
+    "stat1Body": "Every change to this site goes through spec, plan, tests and review before it reaches production. The process is public on GitHub.",
+    "stat2Title": "FROM_PROTOTYPE_TO_REAL_APP",
+    "stat2Body": "On YouTube I show, step by step and with Spec Kit, how I take a prototype to a real app."
   },
   "featuredSystems": {
     "heading": "FEATURED_SYSTEMS",
@@ -46,6 +46,11 @@
       "title": "J-FLOW",
       "description": "Open-source Spec-Driven Development framework: a gate-based workflow across MongoDB, NestJS, React and Flutter.",
       "imageAlt": "j-flow key-art — spec-driven development pipeline."
+    },
+    "specKitFinanzas": {
+      "title": "SPEC-KIT-FINANZAS",
+      "description": "A personal finance app built with Spec Kit and Claude Code. It is the repo behind the series \"From prototype to a real app\".",
+      "imageAlt": "Thumbnail of the video \"From prototype to a real app: with method\", the first in the series."
     },
     "superclean": {
       "title": "SUPERCLEAN",
