@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Card, Chip } from '@me/ui';
+import { Card } from '@me/ui';
 import { Section } from './Section';
 import { builderProfile } from '../../data/builder';
 import builderPhoto from '../../assets/the-builder.webp';
@@ -11,7 +11,6 @@ export function Builder() {
   return (
     <Section id="the-builder" className="builder section--snap">
       <div className="builder__image-wrap">
-        <Chip variant="neutral">{t('builder.sourceImageLabel')}</Chip>
         <img
           className="builder__image"
           src={builderPhoto}
@@ -43,7 +42,6 @@ export function Builder() {
         <div className="builder__stats">
           {builderProfile.stats.map((stat) => (
             <Card key={stat.titleKey}>
-              <Chip variant="success">{t(stat.labelKey)}</Chip>
               <h3 className="text-body-lg">{t(stat.titleKey)}</h3>
               <p className="text-body-md">{t(stat.bodyKey)}</p>
             </Card>

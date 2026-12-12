@@ -64,7 +64,7 @@
 @media (min-width: 1024px) {
   .hero,
   .section--snap {
-    height: calc(100vh - var(--site-header-height));
+    height: calc(100svh - var(--site-header-height));
     scroll-snap-align: start;
     overflow-y: auto;
   }
@@ -97,7 +97,7 @@
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--spacing-gutter);
   margin-top: 64px;
 }
 
@@ -140,23 +140,6 @@
   position: relative;
   min-height: 320px;
   overflow: hidden; /* NEW, rev 7 — clips the absolutely-positioned image to the wrap's bounds */
-}
-
-.builder__image-wrap .chip {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  /* Solid fill: .chip--neutral is transparent by default, and this one sits on
-     top of the photo, so its text was reading against whatever pixels happened
-     to be behind it. Not a scoring technicality — a light patch in that corner
-     makes 14px text unreadable. on-surface-variant on surface-container is
-     9.62:1. */
-  background: var(--surface-container);
-  /* Explicit stacking: the chip and .builder__image are both absolutely
-     positioned siblings, so paint order fell out of DOM order. Stating it
-     lets axe resolve what is behind the text instead of reporting
-     "bgOverlap". */
-  z-index: 1;
 }
 
 .builder__image {
@@ -206,7 +189,7 @@
 .builder__stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--spacing-gutter);
 }
 
 /* On narrow phones the two 1fr columns are too cramped for the mono labels
@@ -224,7 +207,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  gap: var(--spacing-gutter);
   margin-bottom: 32px;
 }
 
@@ -279,6 +262,11 @@
     min-height: 0;
     position: relative;
     display: block;
+    /* Each cell pads itself by half the desktop gutter to make the gap between
+       cards (below), which also pushed the outer cards 12px in from the
+       heading. Pulling the grid out by the same half gutter lines the outer
+       card edges up with the heading. */
+    margin-inline: calc(var(--spacing-gutter-desktop) / -2);
   }
 
   .project-card-cell {
@@ -327,11 +315,6 @@
   gap: 12px;
 }
 
-/* The column flex stretches children; a chip is as wide as its text. */
-.project-card__body .chip {
-  align-self: flex-start;
-}
-
 .project-card__image,
 .project-card__glyph {
   display: block;
@@ -374,7 +357,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--spacing-gutter);
   margin-top: 32px;
 }
 
@@ -397,7 +380,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: var(--spacing-gutter);
 }
 
 .connect__footer-brand {
@@ -409,7 +392,7 @@
 .connect__footer-links {
   list-style: none;
   display: flex;
-  gap: 24px;
+  gap: var(--spacing-gutter-desktop);
 }
 
 .connect__footer-links a {

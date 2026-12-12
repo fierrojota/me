@@ -12,57 +12,49 @@
     "languageLabel": "Language"
   },
   "hero": {
-    "status": "[ STATUS: HIGH_PERFORMANCE_LOGIC ]",
     "headlinePrefix": "THE ENGINEER WHO PUTS",
     "headlineHighlight": "PROCESS INTO EVERYTHING",
-    "headlineSuffix": "— INTO CODE AND INTO LIFE.",
+    "headlineSuffix": ": INTO CODE AND INTO LIFE.",
     "subcopy": "Senior backend engineer. I build software with a spec-driven process and apply the same method to life: career, family and what's worth sharing.",
     "ctaPrimary": "INITIALIZE_VIEW_SYSTEMS",
     "ctaSecondary": "WHO_IS_THE_BUILDER?"
   },
   "builder": {
-    "sourceImageLabel": "[ SOURCE_IMAGE_01 ]",
     "imageAlt": "Jota Fierro working at a multi-monitor development setup",
     "heading": "THE_BUILDER",
     "factRolePrefix": "> CURRENT_ROLE: Sr. Backend Developer /",
-    "factSpecialization": "> STACK: React · NestJS · MongoDB · Flutter",
+    "factSpecialization": "> STACK: React, NestJS, MongoDB, Flutter",
     "factPhilosophy": "> PHILOSOPHY: Simplicity Over Cleverness",
-    "factHuman": "> OFFLINE: Husband · Father of two daughters · I play basketball 🏀",
-    "factPillars": "> PILLARS: Engineering & career · Life under construction · Library",
+    "factHuman": "> OFFLINE: Husband, father of two daughters, I play basketball",
+    "factPillars": "> PILLARS: Engineering and career, life under construction, library",
     "quote": "\"Everything you see here I build between 5:30 and 9:30 AM, before the day starts. Process in code, process in life.\"",
-    "stat1Label": "01_PRACTICE",
     "stat1Title": "CLEAN_ARCH",
     "stat1Body": "Rigorous TDD and SOLID implementation patterns.",
-    "stat2Label": "02_VELOCITY",
     "stat2Title": "INNOVATION",
     "stat2Body": "Constant iteration on emerging tech stacks."
   },
   "featuredSystems": {
     "heading": "FEATURED_SYSTEMS",
-    "subcopy": "ENGINEERING_LOG: Products, tools, and workflows I design and ship — end to end.",
+    "subcopy": "ENGINEERING_LOG: Products, tools, and workflows I design and ship end to end.",
     "githubLink": "OPEN_GITHUB [ALL]",
     "now": {
-      "tag": "[ SKILL ]",
       "title": "NOW",
       "description": "Born from video 1 of the channel: I asked my terminal \"what do I do now?\". A Claude Code skill that cross-checks the clock, your weekly grid and your live sprint, and answers in 3 lines. Read-only. Template on GitHub: fierrojota/now-skill-demo.",
       "imageAlt": "Video 1 thumbnail — \"What do I do now?\": I asked my terminal."
     },
     "jFlow": {
-      "tag": "[ FRAMEWORK ]",
       "title": "J-FLOW",
-      "description": "Open-source Spec-Driven Development framework — a gate-based workflow across MongoDB · NestJS · React · Flutter.",
+      "description": "Open-source Spec-Driven Development framework: a gate-based workflow across MongoDB, NestJS, React and Flutter.",
       "imageAlt": "j-flow key-art — spec-driven development pipeline."
     },
     "superclean": {
-      "tag": "[ CLI_TOOLS ]",
       "title": "SUPERCLEAN",
       "description": "Command-line utility for clearing macOS caches, logs, and system trash. Published to npm.",
       "imageAlt": "superclean key-art — macOS cache and junk cleanup."
     },
     "me": {
-      "tag": "[ WEB ]",
       "title": "ME",
-      "description": "This site — fierrojota.com, built with the same spec-driven process. React · Vite. Open source.",
+      "description": "This site, fierrojota.com, built with the same spec-driven process. React and Vite. Open source.",
       "imageAlt": "fierrojota.com key-art — personal site."
     }
   },
@@ -70,7 +62,7 @@
     "headline": "LETS_TALK",
     "subtitle": "A question, an idea or a thought on something I published? Write to me.",
     "email": "CONNECT@FIERROJOTA.COM",
-    "status": "AWAITING_INCOMING_CONNECTION...",
+    "status": "awaiting incoming connection...",
     "footerBrand": "fierrojota.com // {{year}}",
     "footerGithub": "GITHUB",
     "footerLinkedin": "LINKEDIN",

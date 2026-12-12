@@ -89,13 +89,13 @@
   --label-md-font-size: 14px;
   --label-md-font-weight: 500;
   --label-md-line-height: 1.4;
-  --label-md-letter-spacing: 0.05em;
+  --label-md-letter-spacing: 0.04em; /* uppercase controls stay at or under 0.04em (Hallmark gate 67) */
 
   --label-sm-font-family: var(--font-mono);
   --label-sm-font-size: 12px;
   --label-sm-font-weight: 500;
   --label-sm-line-height: 1.4;
-  --label-sm-letter-spacing: 0.1em;
+  --label-sm-letter-spacing: normal; /* non-control small text is sentence case and untracked */
 
   --spacing-base: 4px;
   --spacing-gutter: 16px;

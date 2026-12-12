@@ -102,9 +102,8 @@ test.describe('reduced motion (AC-6)', () => {
 });
 
 test.describe('presentation (AC-7)', () => {
-  test('button links have no underline, chips size to content, footer links are 24px targets', async ({
-    page,
-  }) => {
+  // The chip-width check left with the chips themselves (10-identity-polish AC-2).
+  test('button links have no underline, footer links are 24px targets', async ({ page }) => {
     await page.goto('/');
 
     const decorations = await page
@@ -112,11 +111,6 @@ test.describe('presentation (AC-7)', () => {
       .evaluateAll((links) => links.map((link) => getComputedStyle(link).textDecorationLine));
     expect(decorations.length).toBeGreaterThan(0);
     expect(new Set(decorations)).toEqual(new Set(['none']));
-
-    const body = page.locator('.project-card__body').first();
-    const chip = (await body.locator('.chip').first().boundingBox())!;
-    const bodyBox = (await body.boundingBox())!;
-    expect(chip.width).toBeLessThan(bodyBox.width);
 
     const heights = await page
       .locator('.connect__footer-links a')

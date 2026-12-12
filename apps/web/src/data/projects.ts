@@ -13,11 +13,9 @@ import meSmall from '../assets/systems/me-688.webp';
 
 export type Project = {
   id: string;
-  tag: string; // i18n key path, e.g. 'featuredSystems.superclean.tag'
   title: string; // i18n key path
   description: string; // i18n key path
   imageAlt?: string; // i18n key path — present only when `image` is set
-  tagVariant?: 'success' | 'neutral';
   weight: number;
   url: string; // the whole card navigates here
   image?: { src: string; srcSmall: string; srcTiny: string; width: number; height: number };
@@ -26,7 +24,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'now',
-    tag: 'featuredSystems.now.tag',
     title: 'featuredSystems.now.title',
     description: 'featuredSystems.now.description',
     imageAlt: 'featuredSystems.now.imageAlt',
@@ -36,7 +33,6 @@ export const projects: Project[] = [
   },
   {
     id: 'jFlow',
-    tag: 'featuredSystems.jFlow.tag',
     title: 'featuredSystems.jFlow.title',
     description: 'featuredSystems.jFlow.description',
     imageAlt: 'featuredSystems.jFlow.imageAlt',
@@ -46,22 +42,18 @@ export const projects: Project[] = [
   },
   {
     id: 'superclean',
-    tag: 'featuredSystems.superclean.tag',
     title: 'featuredSystems.superclean.title',
     description: 'featuredSystems.superclean.description',
     imageAlt: 'featuredSystems.superclean.imageAlt',
-    tagVariant: 'neutral',
     weight: 300,
     url: 'https://github.com/fierrojota/superclean',
     image: { src: supercleanLarge, srcSmall: supercleanSmall, srcTiny: supercleanTiny, width: 1376, height: 768 },
   },
   {
     id: 'me',
-    tag: 'featuredSystems.me.tag',
     title: 'featuredSystems.me.title',
     description: 'featuredSystems.me.description',
     imageAlt: 'featuredSystems.me.imageAlt',
-    tagVariant: 'neutral',
     weight: 200,
     url: 'https://github.com/fierrojota/me',
     image: { src: meLarge, srcSmall: meSmall, srcTiny: meTiny, width: 1376, height: 768 },

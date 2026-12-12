@@ -1,8 +1,6 @@
-import { Card, Chip } from '@me/ui';
+import { Card } from '@me/ui';
 
 export type ProjectCardProps = {
-  tag: string;
-  tagVariant?: 'success' | 'neutral';
   title: string;
   description: string;
   image?: { src: string; srcSmall: string; srcTiny: string; alt: string; width: number; height: number };
@@ -10,11 +8,10 @@ export type ProjectCardProps = {
   imageSizes?: string;
 };
 
-export function ProjectCard({ tag, tagVariant = 'success', title, description, image, imageSizes }: ProjectCardProps) {
+export function ProjectCard({ title, description, image, imageSizes }: ProjectCardProps) {
   return (
     <Card>
       <div className="project-card__body">
-        <Chip variant={tagVariant}>{tag}</Chip>
         <h3 className="text-headline-md">{title}</h3>
         <p className="text-body-md">{description}</p>
       </div>

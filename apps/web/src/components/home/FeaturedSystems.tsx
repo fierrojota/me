@@ -45,8 +45,6 @@ export function FeaturedSystems() {
             }
           >
             <ProjectCard
-              tag={t(project.tag)}
-              tagVariant={project.tagVariant}
               title={t(project.title)}
               description={t(project.description)}
               image={

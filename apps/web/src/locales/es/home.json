@@ -12,57 +12,49 @@
     "languageLabel": "Idioma"
   },
   "hero": {
-    "status": "[ ESTADO: LOGICA_DE_ALTO_RENDIMIENTO ]",
     "headlinePrefix": "EL INGENIERO QUE LE PONE",
     "headlineHighlight": "PROCESO A TODO",
-    "headlineSuffix": "— AL CÓDIGO Y A LA VIDA.",
+    "headlineSuffix": ": AL CÓDIGO Y A LA VIDA.",
     "subcopy": "Ingeniero backend senior. Construyo software con un proceso spec-driven y aplico ese mismo método a la vida: carrera, familia y lo que vale la pena compartir.",
     "ctaPrimary": "INICIALIZAR_VER_SISTEMAS",
     "ctaSecondary": "¿QUIÉN_ES_EL_CONSTRUCTOR?"
   },
   "builder": {
-    "sourceImageLabel": "[ IMAGEN_FUENTE_01 ]",
     "imageAlt": "Jota Fierro trabajando en un puesto de desarrollo con múltiples monitores",
     "heading": "EL_CONSTRUCTOR",
     "factRolePrefix": "> ROL_ACTUAL: Sr. Backend Developer /",
-    "factSpecialization": "> STACK: React · NestJS · MongoDB · Flutter",
+    "factSpecialization": "> STACK: React, NestJS, MongoDB, Flutter",
     "factPhilosophy": "> FILOSOFÍA: Simplicidad Sobre Ingenio",
-    "factHuman": "> OFFLINE: Esposo · Papá de dos hijas · Entreno básquetbol 🏀",
-    "factPillars": "> PILARES: Ingeniería y carrera · Vida en construcción · Biblioteca",
+    "factHuman": "> OFFLINE: Esposo, papá de dos hijas, entreno básquetbol",
+    "factPillars": "> PILARES: Ingeniería y carrera, vida en construcción, biblioteca",
     "quote": "\"Todo lo que ves aquí lo construyo entre las 5:30 y las 9:30 AM, antes de que empiece el día. Proceso en el código, proceso en la vida.\"",
-    "stat1Label": "01_PRÁCTICA",
     "stat1Title": "ARQUITECTURA_LIMPIA",
     "stat1Body": "Prácticas rigurosas de TDD e implementación de principios SOLID.",
-    "stat2Label": "02_VELOCIDAD",
     "stat2Title": "INNOVACIÓN",
     "stat2Body": "Iteración constante sobre tecnologías emergentes."
   },
   "featuredSystems": {
     "heading": "SISTEMAS_DESTACADOS",
-    "subcopy": "REGISTRO_DE_INGENIERÍA: Productos, herramientas y flujos que diseño y construyo — de principio a fin.",
+    "subcopy": "REGISTRO_DE_INGENIERÍA: Productos, herramientas y flujos que diseño y construyo de principio a fin.",
     "githubLink": "ABRIR_GITHUB [TODOS]",
     "now": {
-      "tag": "[ SKILL ]",
       "title": "NOW",
       "description": "Nació del video 1 del canal: le pregunté a mi terminal «¿qué hago ahora?». Skill de Claude Code que cruza la hora, tu grilla semanal y tu sprint, y responde en 3 líneas. Solo lectura. Template en GitHub: fierrojota/now-skill-demo.",
       "imageAlt": "Miniatura del video 1 — «¿Qué hago ahora?»: le pregunté a mi terminal."
     },
     "jFlow": {
-      "tag": "[ FRAMEWORK ]",
       "title": "J-FLOW",
-      "description": "Framework open source de Spec-Driven Development — un flujo con gates para MongoDB · NestJS · React · Flutter.",
+      "description": "Framework open source de Spec-Driven Development: un flujo con gates para MongoDB, NestJS, React y Flutter.",
       "imageAlt": "Key-art de j-flow — pipeline de spec-driven development."
     },
     "superclean": {
-      "tag": "[ HERRAMIENTAS_CLI ]",
       "title": "SUPERCLEAN",
       "description": "Utilidad de línea de comandos para limpiar cachés, logs y basura del sistema en macOS. Publicada en npm.",
       "imageAlt": "Key-art de superclean — limpieza de cachés y basura en macOS."
     },
     "me": {
-      "tag": "[ WEB ]",
       "title": "ME",
-      "description": "Este sitio — fierrojota.com, construido con el mismo proceso spec-driven. React · Vite. Open source.",
+      "description": "Este sitio, fierrojota.com, construido con el mismo proceso spec-driven. React y Vite. Open source.",
       "imageAlt": "Key-art de fierrojota.com — sitio personal."
     }
   },
@@ -70,7 +62,7 @@
     "headline": "HABLEMOS",
     "subtitle": "¿Una pregunta, una idea o un comentario sobre algo que publiqué? Escríbeme.",
     "email": "CONNECT@FIERROJOTA.COM",
-    "status": "ESPERANDO_CONEXIÓN_ENTRANTE...",
+    "status": "esperando conexión entrante...",
     "footerBrand": "fierrojota.com // {{year}}",
     "footerGithub": "GITHUB",
     "footerLinkedin": "LINKEDIN",

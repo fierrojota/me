@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { Chip } from '@me/ui';
 import { Section } from './Section';
 
 export function Hero() {
@@ -7,9 +6,8 @@ export function Hero() {
 
   return (
     <Section id="init" className="hero">
-      <Chip variant="success">{t('hero.status')}</Chip>
       <h1 className="hero__headline text-headline-lg">
-        {t('hero.headlinePrefix')} <span className="hero__highlight">{t('hero.headlineHighlight')}</span>{' '}
+        {t('hero.headlinePrefix')} <span className="hero__highlight">{t('hero.headlineHighlight')}</span>
         {t('hero.headlineSuffix')}
       </h1>
       <p className="hero__subcopy text-body-lg">{t('hero.subcopy')}</p>

@@ -49,9 +49,14 @@ describe('HomePage', () => {
   });
 
   describe('AC-2 — Hero', () => {
-    it('renders the status chip, headline highlight, subcopy and both CTAs', () => {
-      renderHomePage();
-      expect(screen.getByText(es.hero.status)).toBeInTheDocument();
+    it('renders the headline highlight, subcopy and both CTAs, with no status chip above them', () => {
+      const { container } = renderHomePage();
+      expect(container.querySelector('#init .chip')).toBeNull();
+      // The colon sits against the highlight: no space, no dash (10-identity-polish DD-2).
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+        'EL INGENIERO QUE LE PONE PROCESO A TODO: AL CÓDIGO Y A LA VIDA.',
+        { normalizeWhitespace: false },
+      );
       expect(screen.getByText(es.hero.headlineHighlight)).toBeInTheDocument();
       expect(screen.getByText(es.hero.headlinePrefix, { exact: false })).toBeInTheDocument();
       expect(screen.getByText(new RegExp(es.hero.subcopy.slice(0, 40)))).toBeInTheDocument();
@@ -76,6 +81,11 @@ describe('HomePage', () => {
       expect(screen.getByRole('heading', { name: es.builder.stat2Title })).toBeInTheDocument();
     });
 
+    it('shows no label over the photo or the stat cards', () => {
+      const { container } = renderHomePage();
+      expect(container.querySelector('#the-builder .chip')).toBeNull();
+    });
+
     it('renders the Fz Sports company name as a new-tab link to fzsports.com', () => {
       renderHomePage();
       const link = screen.getByRole('link', { name: 'Fz Sports' });
@@ -86,13 +96,14 @@ describe('HomePage', () => {
   });
 
   describe('AC-4 — Featured Systems', () => {
-    it('renders the OPEN_GITHUB link and all 4 project cards', () => {
+    it('renders the OPEN_GITHUB link and all 4 project cards, with no tag over them', () => {
       renderHomePage();
       expect(screen.getByRole('link', { name: es.featuredSystems.githubLink })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.featuredSystems.now.title })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.featuredSystems.jFlow.title })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.featuredSystems.superclean.title })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.featuredSystems.me.title })).toBeInTheDocument();
+      expect(document.querySelector('#featured-systems .chip')).toBeNull();
     });
 
     it('sizes the desktop treemap by weight (now > j-flow > superclean > me)', () => {
@@ -129,7 +140,7 @@ describe('HomePage', () => {
     it('each project card is a link to its own url, opening in a new tab', () => {
       renderHomePage();
       // Substring match: the card no longer carries an aria-label, so its
-      // accessible name is the whole card content (tag + title + description)
+      // accessible name is the whole card content (title + description)
       // rather than just the title. That is the point of dropping it — the
       // name now contains every word the user can see (WCAG 2.5.3).
       const link = screen.getByRole('link', {

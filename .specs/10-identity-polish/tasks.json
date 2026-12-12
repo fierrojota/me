@@ -1,0 +1,186 @@
+{
+  "slug": "10-identity-polish",
+  "created": "2026-12-11",
+  "layers": {
+    "ui": [
+      {
+        "id": "ui-1",
+        "title": "Remove hero chip, card tags and Builder labels at the source; update unit tests",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "AC-2",
+          "DD-1"
+        ],
+        "files": [
+          "apps/web/src/components/home/Hero.tsx",
+          "apps/web/src/components/home/Builder.tsx",
+          "apps/web/src/components/home/ProjectCard.tsx",
+          "apps/web/src/components/home/FeaturedSystems.tsx",
+          "apps/web/src/data/builder.ts",
+          "apps/web/src/data/projects.ts",
+          "apps/web/src/locales/es/home.json",
+          "apps/web/src/locales/en/home.json",
+          "apps/web/src/pages/HomePage.test.tsx",
+          "apps/web/src/components/home/ProjectCard.test.tsx"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-2",
+        "title": "Headline colon and DD-3 copy edits (es and en)",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "AC-3",
+          "AC-4",
+          "DD-2",
+          "DD-3"
+        ],
+        "files": [
+          "apps/web/src/components/home/Hero.tsx",
+          "apps/web/src/locales/es/home.json",
+          "apps/web/src/locales/en/home.json",
+          "apps/web/src/pages/HomePage.test.tsx"
+        ],
+        "dependencies": [
+          "ui-1"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-3",
+        "title": "Label tracking tokens",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-4",
+          "DD-4"
+        ],
+        "files": [
+          "packages/ui/src/tokens.css"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-4",
+        "title": "Featured Systems inset, svh, overflow-x clip, spacing tokens",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-5",
+          "AC-6",
+          "DD-5",
+          "DD-6"
+        ],
+        "files": [
+          "apps/web/src/pages/home.css",
+          "apps/web/src/index.css"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-5",
+        "title": "Social card template, PNG and meta tags",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-7",
+          "DD-7"
+        ],
+        "files": [
+          ".specs/10-identity-polish/social-card/card.html",
+          "apps/web/public/social-card.png",
+          "apps/web/index.html"
+        ],
+        "dependencies": [],
+        "status": "pending"
+      },
+      {
+        "id": "ui-6",
+        "title": "DESIGN.md polish rules",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-8",
+          "DD-8"
+        ],
+        "files": [
+          "DESIGN.md"
+        ],
+        "dependencies": [
+          "ui-1",
+          "ui-2",
+          "ui-3",
+          "ui-4"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "ui-7",
+        "title": "e2e: trim 09 chip check, new identity-polish.spec.ts",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-4",
+          "AC-5",
+          "AC-6",
+          "AC-7",
+          "AC-9"
+        ],
+        "files": [
+          "apps/e2e/tests/audit-fixes.spec.ts",
+          "apps/e2e/tests/identity-polish.spec.ts"
+        ],
+        "dependencies": [
+          "ui-1",
+          "ui-2",
+          "ui-3",
+          "ui-4",
+          "ui-5"
+        ],
+        "status": "pending"
+      }
+    ]
+  },
+  "ac_coverage": {
+    "AC-1": [
+      "ui-1",
+      "ui-2",
+      "ui-7"
+    ],
+    "AC-2": [
+      "ui-1",
+      "ui-7"
+    ],
+    "AC-3": [
+      "ui-2",
+      "ui-7"
+    ],
+    "AC-4": [
+      "ui-2",
+      "ui-3",
+      "ui-7"
+    ],
+    "AC-5": [
+      "ui-4",
+      "ui-7"
+    ],
+    "AC-6": [
+      "ui-4",
+      "ui-7"
+    ],
+    "AC-7": [
+      "ui-5",
+      "ui-7"
+    ],
+    "AC-8": [
+      "ui-6"
+    ],
+    "AC-9": [
+      "ui-7"
+    ]
+  },
+  "uncovered_acs": []
+}

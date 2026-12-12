@@ -1,5 +1,9 @@
 html { scroll-snap-type: y proximity; }
 
+/* clip, not hidden: hidden would make both a scroll container and break the
+   sticky header; clip only cuts what overflows sideways. */
+html, body { overflow-x: clip; }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }

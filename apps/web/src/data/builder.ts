@@ -1,5 +1,4 @@
 export type BuilderStat = {
-  labelKey: string; // i18n key path
   titleKey: string; // i18n key path
   bodyKey: string; // i18n key path
 };
@@ -24,7 +23,7 @@ export const builderProfile: BuilderProfile = {
   pillarsKey: 'builder.factPillars',
   quoteKey: 'builder.quote',
   stats: [
-    { labelKey: 'builder.stat1Label', titleKey: 'builder.stat1Title', bodyKey: 'builder.stat1Body' },
-    { labelKey: 'builder.stat2Label', titleKey: 'builder.stat2Title', bodyKey: 'builder.stat2Body' },
+    { titleKey: 'builder.stat1Title', bodyKey: 'builder.stat1Body' },
+    { titleKey: 'builder.stat2Title', bodyKey: 'builder.stat2Body' },
   ],
 };

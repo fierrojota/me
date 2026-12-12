@@ -97,8 +97,8 @@ Not planned for v1 — mirrors dark mode tokens above (single-theme site).
 | `headline-md` | 24px | 600 | 1.3 | — | Section headings |
 | `body-lg` | 18px | 400 | 1.6 | — | Lead body text |
 | `body-md` | 16px | 400 | 1.5 | — | Body text |
-| `label-md` | 14px | 500 | 1.4 | 0.05em | Labels, tags (e.g. `[ STATUS: ... ]`) |
-| `label-sm` | 12px | 500 | 1.4 | 0.1em | Fine metadata, footer text |
+| `label-md` | 14px | 500 | 1.4 | 0.04em | Uppercase controls: buttons, footer links, inline links (max 0.04em, see Voice & copy) |
+| `label-sm` | 12px | 500 | 1.4 | normal | Non-control small text, sentence case (e.g. the Connect status line) |
 
 ---
 
@@ -153,6 +153,7 @@ Strictly **sharp (0px radius)** — buttons, cards, inputs, containers all use r
 
 ### Chips / Status
 - `JetBrains Mono` text. Success/Active: lime (`primary-container`) bg, dark text. Error: high-contrast red (`error`) bg, white text.
+- Kept in `packages/ui` for live state only (a real `role="status"`). Not used on the landing since 10-identity-polish: no status chip over the hero, no tag over a card, no label over a photo or stat.
 
 ### Input Fields
 - Bg `surface-container`, 1px border `secondary-container`. Focus: border shifts to `primary-container` with 1px inner stroke.
@@ -168,5 +169,18 @@ Strictly **sharp (0px radius)** — buttons, cards, inputs, containers all use r
 
 ### Navigation
 - Header: text links, active state = lime (`primary-container`) color change
+- Shape is chosen, not a default: wordmark left, numbered links right, 1px rule under (Hallmark gate 42, waived on purpose)
+
+---
+
+## Voice & copy
+
+Settled in 10-identity-polish (Hallmark v2.0.0 polish pass). Each rule names the gate it settles or waives.
+
+- **Terminal voice stays.** Headings and controls in `UPPER_SNAKE`, `>` prompts on fact lines, mono for controls. Mono is the material of the voice, not costume (gate 64, waived).
+- **One signature highlight.** The lime, underlined phrase in the hero headline ("PROCESO A TODO") is the only highlighted phrase on the site; no other heading sets a word apart (gate 38iii, waived for this one).
+- **No eyebrows.** Nothing short and inert sits above a heading to announce it: no status chip, no category tag over a card, no label over a photo or stat (gate 54). Say the type in the description instead.
+- **Plain punctuation.** No middle dots joining items (use commas), no em or en dashes in visible copy (use a colon, a comma or a new sentence), no emoji (gates 63, 19, 30a).
+- **Small text.** Uppercase is for controls only, tracked 0.04em or less; any other text at 15px or under is sentence case and untracked (gate 67).
 
 (Further components documented in `packages/ui/src/{component}/README.md` as they're built.)

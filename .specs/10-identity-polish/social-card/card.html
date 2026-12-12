@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  Social card template for fierrojota.com (10-identity-polish DD-7).
+  Values are copied from packages/ui/src/tokens.css; fonts load from the ui
+  package's installed @fontsource-variable files. Render from the repo root:
+
+    node .specs/10-identity-polish/social-card/render.cjs
+
+  Output: apps/web/public/social-card.png (1200x630).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: 'Geist';
+    src: url('../../../packages/ui/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../../../packages/ui/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 800;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background-color: #0b1326; /* --background */
+    background-image: radial-gradient(circle, #434938 1px, transparent 1px); /* --outline-variant dot grid */
+    background-size: 24px 24px;
+    color: #dae2fd; /* --on-surface */
+    font-family: 'Geist', sans-serif;
+    padding: 72px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+  }
+  .brand img { width: 48px; height: 48px; }
+  h1 {
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 1000px;
+  }
+  h1 span {
+    color: #bef264; /* --primary-container */
+    text-decoration: underline;
+    text-underline-offset: 10px;
+    text-decoration-thickness: 4px;
+  }
+  .byline {
+    font-size: 30px;
+    color: #c3c9b2; /* --on-surface-variant */
+    border-left: 3px solid #434938;
+    padding-left: 20px;
+  }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="../../../apps/web/public/icon-192.png" alt="" />fierrojota.com</div>
+  <h1>EL INGENIERO QUE LE PONE <span>PROCESO A TODO</span>: AL CÓDIGO Y A LA VIDA.</h1>
+  <p class="byline">Jota Fierro, ingeniero backend senior</p>
+</body>
+</html>
