@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [07-brand-alignment] `ErrorBoundary` fallback copy read from the i18n layer; `index.html`, `manifest.json` and `llms.txt` rewritten in Spanish
 
 ### Removed
+- Unused `@me/ui` components (Chip, Input, LanguageToggle) and their CSS are tree-shaken out of the site bundle: the package marks only its barrel and CSS as side effects (built CSS 19.8 → 18.0 kB, gzip 4.52 → 4.27 kB)
 - [07-brand-alignment] Unused `lib/quarter.ts` (the availability-quarter text it fed is gone)
 
 ### Fixed
