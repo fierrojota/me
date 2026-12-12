@@ -143,6 +143,18 @@ test.describe('nav indicator (AC-7)', () => {
     expect(await indicatorRuns(page)).toBe(0);
   });
 
+  test('on phones, Connect is the active link once the page is at its end', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#connect');
+    await page.waitForTimeout(500);
+    await expect(page.locator('.nav__link[aria-current="page"]')).toHaveAttribute('href', '/#connect');
+
+    await page.goto('/');
+    await page.locator('.nav__toggle').click();
+    await page.locator('.nav__link[href="/#connect"]').click();
+    await expect(page.locator('.nav__link[aria-current="page"]')).toHaveAttribute('href', '/#connect');
+  });
+
   test('a nav click still scrolls smoothly', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(1000);

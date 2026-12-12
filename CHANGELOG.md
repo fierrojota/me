@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [11-motion] Opening a section link (such as `/#connect`) lands on the section at once, with the nav indicator already under it, instead of sliding through every section
+- Phones: once the page is scrolled to its end, the menu highlights Connect instead of the section above it (Connect is too short to reach the active band)
 - [10-identity-polish] Featured Systems cards line up with the section heading at 1024px and up (were 12px in on both sides)
 - [10-identity-polish] Full-height sections use `svh`; `html` and `body` clip sideways overflow
 - [09-audit-fixes] Page content keeps 16px side margins on phones and 24px from 768px up, instead of touching the viewport edge between 1024px and 1328px

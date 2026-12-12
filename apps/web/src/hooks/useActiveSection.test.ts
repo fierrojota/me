@@ -23,6 +23,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('useActiveSection', () => {
@@ -90,5 +91,32 @@ describe('useActiveSection', () => {
       window.dispatchEvent(new Event('resize'));
     });
     expect(result.current).toBe('b');
+  });
+
+  it('picks the last section once the page is scrolled to the end, even if it never reaches the band', () => {
+    document.body.innerHTML = '<div id="a"></div><div id="b"></div>';
+    const a = document.getElementById('a')!;
+    const b = document.getElementById('b')!;
+    // `a` still fills most of the band; short `b` sits at the bottom of the page.
+    mockRect(a, -200, 400);
+    mockRect(b, 400, 900);
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(3000);
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(900);
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(2096); // 4px short of the end
+
+    const { result } = renderHook(() => useActiveSection(['a', 'b']));
+    expect(result.current).toBe('b');
+  });
+
+  it('keeps the band rule while the page is not at its end', () => {
+    document.body.innerHTML = '<div id="a"></div><div id="b"></div>';
+    mockRect(document.getElementById('a')!, -200, 400);
+    mockRect(document.getElementById('b')!, 400, 900);
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(3000);
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(900);
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(2000);
+
+    const { result } = renderHook(() => useActiveSection(['a', 'b']));
+    expect(result.current).toBe('a');
   });
 });

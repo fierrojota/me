@@ -425,6 +425,6 @@ the lime hero phrase as the only highlighted phrase; mono as the voice of contro
 - CLS stays at or under its current value; sections still fit at 1024×768, 1280×720, 1440×900 (P5)
 - Live Lighthouse: desktop 100 in all four; mobile performance median of 3 (system Chrome) 99 or more
 
-**Resolved gap (2026-12-12):** loading a section link such as `/#connect` used to slide the nav indicator through each section on the way. The first hash jump is now instant and runs before the header computes its active section, so the indicator is first placed under the landed section; nav clicks keep the smooth scroll.
+**Resolved gap (2026-12-12):** loading a section link such as `/#connect` used to slide the nav indicator through each section on the way. The first hash jump is now instant and runs before the header computes its active section, so the indicator is first placed under the landed section; nav clicks keep the smooth scroll. Once the page is scrolled to its end (8px of slack), the last section is the active one, so Connect is highlighted on phones where it is too short to reach the active band.
 
 <!-- next feature entries are appended above this line -->

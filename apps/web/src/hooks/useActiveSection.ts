@@ -31,6 +31,17 @@ export function useActiveSection(ids: readonly string[]): string | null {
     let ticking = false;
     const computeActive = () => {
       ticking = false;
+      // Scrolled to the end: the last section is active even when it is too
+      // short to reach the band's top (Connect on phones). Without this the
+      // section above it kept the highlight. 8px of slack: after a jump to the
+      // end, late font or image layout above can grow the page a few pixels
+      // while scroll anchoring holds the view, leaving the end just out of reach.
+      const root = document.documentElement;
+      const remaining = root.scrollHeight - (window.scrollY + window.innerHeight);
+      if (window.scrollY > 0 && remaining <= 8) {
+        setActiveId(elements[elements.length - 1].id);
+        return;
+      }
       const bandTop = headerHeight;
       const bandBottom = window.innerHeight * 0.5;
       let best: string | null = null;
