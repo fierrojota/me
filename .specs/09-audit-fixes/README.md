@@ -17,7 +17,7 @@ Fixed the defects the 2026-12-10 audit of fierrojota.com found that Lighthouse d
 | AC-2 | Mobile menu toggle hit area ≥ 44×44 | ✓ |
 | AC-3 | Mobile menu spans the width, closes on link and Escape | ✓ (Escape only while focus is inside the menu) |
 | AC-4 | Missing `/assets/*` returns 404 | ✓ (404 confirmed on preview; its `Cache-Control` not recorded) |
-| AC-5 | One canonical origin, the apex | Repo ✓; apex 200 / `www` 308 pending the owner's switch in Vercel |
+| AC-5 | One canonical origin, the apex | ✓ (apex 200, `www` 308 verified live 2026-12-12) |
 | AC-6 | Smooth scroll only without reduced-motion preference | ✓ |
 | AC-7 | Buttons, chips and footer links consistent | ✓ |
 | AC-8 | Docs name the real domain, stack and projects | ✓ (local only: `PRODUCT.md` and `.specs/README.md` are git-ignored) |

@@ -31,7 +31,7 @@ None.
 ## Notes / open items
 
 - **AC-4, second bullet not verified:** the `Cache-Control` of the 404 response was not recorded. The preview sits behind Vercel deployment protection, so it could not be read with `curl`; the owner confirmed the 404 in a browser. A real hashed asset keeping `immutable` and the SPA fallback on unknown page paths were not re-checked on the preview either.
-- **AC-5 pending:** apex 200 / `www` 308 can only be checked after the owner switches the primary domain in Vercel. The repo side is covered by `canonical.test.ts`.
+- **AC-5 met (2026-12-12):** after the owner switched the primary domain in Vercel, `https://fierrojota.com/` answers 200 without a redirect and `www.fierrojota.com` answers 308 to the apex, keeping the path. The repo side is covered by `canonical.test.ts`.
 - **AC-9, Lighthouse:** to be run on the live site after the push to `main`.
 - **AC-8 is local only:** `PRODUCT.md` and `.specs/README.md` are git-ignored; the corrections exist on the owner's machine and in no commit.
 - Rows 1–3, 6, 7 were also measured by the agent in a local browser; the reduced-motion row rests on the e2e assertion of the computed `scroll-behavior` plus the owner's confirmation.
@@ -44,7 +44,7 @@ None.
 | 2 | AC-2 Toggle hit area ≥ 44×44 | PASS |
 | 3 | AC-3 Full-width panel; closes on link and Escape; focus back on toggle; no trap | PASS |
 | 4 | AC-4 Missing asset → 404 on preview; `Cache-Control` recorded | PASS (404 confirmed; `Cache-Control` not recorded) |
-| 5 | AC-5 Apex 200, `www` 308 (after owner's switch) | PENDING — post-deploy, owner action |
+| 5 | AC-5 Apex 200, `www` 308 (after owner's switch) | PASS — verified live 2026-12-12 |
 | 6 | AC-6 No animated scroll under reduced motion | PASS |
 | 7 | AC-7 No underline on CTAs, chips sized to text, footer links 24px and new tab | PASS |
 | 8 | AC-8 Docs name `fierrojota.com`, real stack and projects | PASS (local files) |
