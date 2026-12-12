@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [07-brand-alignment] Unused `lib/quarter.ts` (the availability-quarter text it fed is gone)
 
 ### Fixed
+- [09-audit-fixes] Missing files under `/assets/` no longer carry the one-year `immutable` cache header: `vercel.json` moves to phase-based `routes` and sets it only on files that exist (`handle: hit`)
 - [11-motion] Opening a section link (such as `/#connect`) lands on the section at once, with the nav indicator already under it, instead of sliding through every section
 - Phones: once the page is scrolled to its end, the menu highlights Connect instead of the section above it (Connect is too short to reach the active band)
 - [10-identity-polish] Featured Systems cards line up with the section heading at 1024px and up (were 12px in on both sides)
