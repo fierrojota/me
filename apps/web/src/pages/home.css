@@ -78,7 +78,8 @@
 }
 
 .hero__headline {
-  margin-block: 24px 40px;
+  /* No top margin: the status chip it used to clear is gone (10-identity-polish). */
+  margin-block: 0 40px;
 }
 
 .hero__highlight {
@@ -90,7 +91,7 @@
 .hero__subcopy {
   max-width: 640px;
   border-left: 2px solid var(--outline-variant);
-  padding-left: 16px;
+  padding-left: var(--spacing-gutter);
   color: var(--on-surface-variant);
 }
 
@@ -169,7 +170,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-block: 24px;
+  margin-block: var(--spacing-gutter-desktop);
   font-family: var(--font-mono);
 }
 
@@ -180,7 +181,7 @@
 
 .builder__quote {
   border-left: 2px solid var(--primary-container);
-  padding-left: 16px;
+  padding-left: var(--spacing-gutter);
   margin-bottom: 32px;
   color: var(--on-surface-variant);
   font-style: italic;
@@ -192,8 +193,8 @@
   gap: var(--spacing-gutter);
 }
 
-/* On narrow phones the two 1fr columns are too cramped for the mono labels
-   (01_PRACTICE, CLEAN_ARCH), which then break mid-token under the 009 wrap
+/* On narrow phones the two 1fr columns are too cramped for the stat titles
+   (ARQUITECTURA_LIMPIA), which then break mid-token under the 009 wrap
    guard. One column gives each stat card the full width to render cleanly. */
 @media (max-width: 479px) {
   .builder__stats {
@@ -318,7 +319,7 @@
 .project-card__image,
 .project-card__glyph {
   display: block;
-  margin-top: 16px;
+  margin-top: var(--spacing-gutter);
 }
 
 .project-card__image {
@@ -350,7 +351,7 @@
 .connect__card {
   text-align: center;
   border: 1px solid var(--secondary-container);
-  padding: 48px 24px;
+  padding: 48px var(--spacing-gutter-desktop);
 }
 
 .connect__actions {
@@ -367,13 +368,13 @@
 
 .connect__subtitle {
   max-width: 560px;
-  margin: 16px auto 0;
+  margin: var(--spacing-gutter) auto 0;
   color: var(--on-surface-variant);
 }
 
 .connect__footer {
   margin-top: 48px;
-  padding-top: 24px;
+  padding-top: var(--spacing-gutter-desktop);
   padding-inline: var(--page-margin);
   border-top: 1px solid var(--outline-variant);
   display: flex;
@@ -387,6 +388,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* Not a control, so untracked (DESIGN.md Voice & copy, Hallmark gate 67). */
+.connect__footer-brand span {
+  letter-spacing: normal;
 }
 
 .connect__footer-links {

@@ -56,6 +56,11 @@ test.describe('labels (AC-4)', () => {
     await expect(status).toHaveText('esperando conexión entrante...');
     expect(await trackingEm(page, '.connect__status')).toEqual([0]);
   });
+
+  test('the footer wordmark line is untracked', async ({ page }) => {
+    await page.goto('/');
+    expect(await trackingEm(page, '.connect__footer-brand span')).toEqual([0]);
+  });
 });
 
 test.describe('Featured Systems alignment (AC-5)', () => {

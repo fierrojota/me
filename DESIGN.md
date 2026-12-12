@@ -153,7 +153,7 @@ Strictly **sharp (0px radius)** — buttons, cards, inputs, containers all use r
 
 ### Chips / Status
 - `JetBrains Mono` text. Success/Active: lime (`primary-container`) bg, dark text. Error: high-contrast red (`error`) bg, white text.
-- Kept in `packages/ui` for live state only (a real `role="status"`). Not used on the landing since 10-identity-polish: no status chip over the hero, no tag over a card, no label over a photo or stat.
+- Kept in `packages/ui` for a state that actually changes, never as a decorative label. Not used on the landing since 10-identity-polish: no status chip over the hero, no tag over a card, no label over a photo or stat.
 
 ### Input Fields
 - Bg `surface-container`, 1px border `secondary-container`. Focus: border shifts to `primary-container` with 1px inner stroke.

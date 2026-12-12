@@ -9,7 +9,7 @@ function TypographyShowcase() {
       <p className="text-body-md">Body MD — body text</p>
       <span className="text-label-md">[ LABEL_MD ]</span>
       <br />
-      <span className="text-label-sm">LABEL_SM — fine metadata</span>
+      <span className="text-label-sm">label-sm: small text, sentence case</span>
     </div>
   );
 }

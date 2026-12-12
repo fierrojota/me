@@ -76,6 +76,10 @@ describe('HomePage', () => {
       expect(screen.getByText(es.builder.factPhilosophy)).toBeInTheDocument();
       expect(screen.getByText(es.builder.factHuman)).toBeInTheDocument();
       expect(screen.getByText(es.builder.factPillars)).toBeInTheDocument();
+      // Literal copy, not read from the JSON: lists join with commas, no dots or emoji (10-identity-polish AC-3).
+      expect(screen.getByText('> STACK: React, NestJS, MongoDB, Flutter')).toBeInTheDocument();
+      expect(screen.getByText('> OFFLINE: Esposo, papá de dos hijas, entreno básquetbol')).toBeInTheDocument();
+      expect(screen.getByText('> PILARES: Ingeniería y carrera, vida en construcción, biblioteca')).toBeInTheDocument();
       expect(screen.getByText(es.builder.quote)).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.builder.stat1Title })).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: es.builder.stat2Title })).toBeInTheDocument();
