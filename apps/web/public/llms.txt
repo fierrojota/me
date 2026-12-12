@@ -1,11 +1,11 @@
-# Jota Fierro — El ingeniero que le pone proceso a todo
+# Jota Fierro | El ingeniero que le pone proceso a todo
 
 > Sitio personal de Jonathan "Jota" Fierro, ingeniero backend senior. Le pone
-> proceso a todo — al código y a la vida. El sitio es open source y se
+> proceso a todo: al código y a la vida. El sitio es open source y se
 > construye con un proceso spec-driven: cada feature se publica con su spec
 > funcional, spec técnica, reporte de QA y hallazgos de revisión junto al código.
 
-Los artefactos del proceso son lo esencial, no un efecto secundario — están en
+Los artefactos del proceso son lo esencial, no un efecto secundario: están en
 `.specs/` del repositorio enlazado abajo.
 
 ## Pilares
