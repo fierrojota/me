@@ -11,3 +11,4 @@ A catalog of all shipped features and what they enable.
 | [Audit fixes](09-audit-fixes.md) | Fixes screen-edge margins, the phone menu, reduced-motion scrolling and stale cached files found in a site audit | 2026-12-11 |
 | [Identity polish](10-identity-polish.md) | Removes template-looking badges, tags and punctuation, aligns the project grid and adds a share preview card | 2026-12-12 |
 | [Motion](11-motion.md) | Adds a one-time hero entrance and small, purposeful feedback on buttons, cards, the menu and the contact section | 2026-12-12 |
+| [Motion alive](12-motion-alive.md) | Sections arrive as you scroll, cards respond to the mouse, titles decode like a terminal and the background glows around the pointer | 2026-12-12 |

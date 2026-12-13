@@ -2,7 +2,7 @@
 
 > Source of truth for the current behavior of this domain.
 > Auto-updated by `/j-flow-finish`. Do not edit manually outside of a finish run.
-> Last updated: 2026-12-12 by feature `11-motion`
+> Last updated: 2026-12-12 by feature `12-motion-alive`
 
 ## Behaviors
 
@@ -426,5 +426,71 @@ the lime hero phrase as the only highlighted phrase; mono as the voice of contro
 - Live Lighthouse: desktop 100 in all four; mobile performance median of 3 (system Chrome) 99 or more
 
 **Resolved gap (2026-12-12):** loading a section link such as `/#connect` used to slide the nav indicator through each section on the way. The first hash jump is now instant and runs before the header computes its active section, so the indicator is first placed under the landed section; nav clicks keep the smooth scroll. Once the page is scrolled to its end (8px of slack), the last section is the active one, so Connect is highlighted on phones where it is too short to reach the active band.
+
+### 12-motion-alive — Motion alive: sections arrive on scroll, card wave and hover, terminal headings and status, pointer-lit dot grid (2026-12-12)
+
+#### AC-1 Sections arrive once
+**Given** The Builder, Featured Systems or Connect section enters the viewport for the first time
+**Then** its heading fades in over 600ms (amended at build: it fades in place while it decodes
+instead of rising 16px, see qa-report); the subcopy follows at +100ms and the content at +200ms
+(fade + 12px rise, 500ms); everything but the heading's decode (1100ms, AC-4) settles within 900ms
+**And** it never animates again during that page load
+**And** a section already on screen at load appears without animation
+**And** with JavaScript off or failed, every section is visible
+
+#### AC-2 Project cards enter as a wave
+**Given** the Featured Systems section arrives
+**Then** the five cards fade and rise 16px in order of size (spec-kit first, ME last), with
+gaps that shrink (about 0, 90, 160, 220, 270ms); all cards are settled within 900ms of the
+section starting
+**And** every card is clickable as soon as it is visible
+
+#### AC-3 Cards respond to the pointer
+**Given** a hover-capable fine pointer is over a project card
+**Then** the card lifts 4px over 200ms, its image scales to 1.04 inside its frame over 400ms,
+and the lime border eases in as today
+**And** leaving reverses it without a jump, even mid-animation
+**And** touch devices get none of this; keyboard focus keeps the instant focus ring
+
+#### AC-4 Headings decode
+**Given** the Builder, Featured Systems or Connect heading arrives (AC-1)
+**Then** its characters cycle through terminal glyphs and resolve left to right within 1100ms (amended 2026-12-12 after owner review: 600ms read too fast)
+**And** the heading's box does not change size while decoding (no layout shift)
+**And** assistive technology reads the final heading text only, once
+**And** the hero headline is not affected
+
+#### AC-5 The status line types itself
+**Given** the Connect status line is fully on screen for the first time
+**Then** "esperando conexión entrante..." types character by character within 1.2s, and the
+block cursor then blinks 5 times and stays solid (as in 11-motion)
+**And** the line reserves its full width from the start; assistive technology reads the whole text
+
+#### AC-6 The dot grid follows the pointer
+**Given** a hover-capable fine pointer moves anywhere on the page
+**Then** the background dots within about 160px of the pointer light up in lime, fading with
+distance, and the glow trails the pointer smoothly
+**And** the glow fades out when the pointer leaves the window
+**And** touch devices show the grid as today
+
+#### AC-7 Reduced motion
+**Given** the visitor prefers reduced motion
+**Then** sections and cards appear without rising (a fade is allowed), headings show their text
+at once, the status line appears whole, cards do not lift or zoom, and there is no pointer glow
+
+#### AC-8 Documented
+**Then** DESIGN.md Motion lists each new movement with its purpose and timing, and the
+"Never moves" list drops sections on scroll, project images and the ambient exception for the
+pointer glow, with the reason (owner decision, 2026-12-12)
+
+#### AC-9 Quality does not regress
+**Then:**
+- Lint, type-check, unit, e2e and Storybook build pass; e2e covers AC-1 to AC-7
+- CLS stays 0; sections still fit at 1024×768, 1280×720, 1440×900 (P5)
+- Pointer glow and card hover hold 60fps on desktop Chrome (no long frames over 50ms while moving)
+- Live Lighthouse: desktop 100 in all four; mobile performance median of 3 is 99 or more;
+  hero headline stays the LCP element
+- JS added stays under 2 kB gzip
+
+**Overrides 11-motion's rejections (owner decision, 2026-12-12):** reveal-on-scroll for sections and zoom on project images now move; the pointer glow is the one ambient exception. Sections already on screen at load, or with JS off, are never hidden.
 
 <!-- next feature entries are appended above this line -->
