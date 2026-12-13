@@ -1,0 +1,211 @@
+{
+  "slug": "12-motion-alive",
+  "created": "2026-12-12",
+  "ac_coverage": {
+    "AC-1": [
+      "ui-1",
+      "ui-2",
+      "ui-8"
+    ],
+    "AC-2": [
+      "ui-3",
+      "ui-8"
+    ],
+    "AC-3": [
+      "ui-4",
+      "ui-8"
+    ],
+    "AC-4": [
+      "ui-5",
+      "ui-8"
+    ],
+    "AC-5": [
+      "ui-5",
+      "ui-8"
+    ],
+    "AC-6": [
+      "ui-6",
+      "ui-8"
+    ],
+    "AC-7": [
+      "ui-1",
+      "ui-2",
+      "ui-4",
+      "ui-5",
+      "ui-6",
+      "ui-8"
+    ],
+    "AC-8": [
+      "ui-7"
+    ],
+    "AC-9": [
+      "ui-2",
+      "ui-4",
+      "ui-5",
+      "ui-6",
+      "ui-8"
+    ]
+  },
+  "uncovered_acs": [],
+  "layers": {
+    "ui": [
+      {
+        "id": "ui-1",
+        "title": "useReveal hook and Section ref/reveal props",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "AC-7",
+          "DD-1"
+        ],
+        "files": [
+          "apps/web/src/hooks/useReveal.ts",
+          "apps/web/src/hooks/useReveal.test.ts",
+          "apps/web/src/components/home/Section.tsx"
+        ],
+        "dependencies": [],
+        "status": "done"
+      },
+      {
+        "id": "ui-2",
+        "title": "Section entrances: .reveal items, keyframes and delays",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "AC-7",
+          "DD-2"
+        ],
+        "files": [
+          "apps/web/src/components/home/Builder.tsx",
+          "apps/web/src/components/home/FeaturedSystems.tsx",
+          "apps/web/src/components/home/Connect.tsx",
+          "apps/web/src/pages/home.css"
+        ],
+        "dependencies": [
+          "ui-1"
+        ],
+        "status": "done"
+      },
+      {
+        "id": "ui-3",
+        "title": "Project card wave by weight rank",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-2",
+          "DD-2"
+        ],
+        "files": [
+          "apps/web/src/components/home/FeaturedSystems.tsx",
+          "apps/web/src/pages/home.css"
+        ],
+        "dependencies": [
+          "ui-2"
+        ],
+        "status": "done"
+      },
+      {
+        "id": "ui-4",
+        "title": "Card hover: media frame, lift and image zoom",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-3",
+          "AC-7",
+          "DD-3"
+        ],
+        "files": [
+          "apps/web/src/components/home/ProjectCard.tsx",
+          "apps/web/src/pages/home.css"
+        ],
+        "dependencies": [],
+        "status": "done"
+      },
+      {
+        "id": "ui-5",
+        "title": "TerminalText: heading decode and typed status line",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-4",
+          "AC-5",
+          "AC-7",
+          "DD-4"
+        ],
+        "files": [
+          "apps/web/src/components/home/TerminalText.tsx",
+          "apps/web/src/components/home/TerminalText.test.tsx",
+          "apps/web/src/components/home/Builder.tsx",
+          "apps/web/src/components/home/FeaturedSystems.tsx",
+          "apps/web/src/components/home/Connect.tsx",
+          "apps/web/src/pages/home.css"
+        ],
+        "dependencies": [
+          "ui-2"
+        ],
+        "status": "done"
+      },
+      {
+        "id": "ui-6",
+        "title": "PointerGlow: lime dot grid that follows the pointer",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-6",
+          "AC-7",
+          "DD-5"
+        ],
+        "files": [
+          "apps/web/src/components/home/PointerGlow.tsx",
+          "apps/web/src/pages/HomePage.tsx",
+          "apps/web/src/index.css"
+        ],
+        "dependencies": [],
+        "status": "done"
+      },
+      {
+        "id": "ui-7",
+        "title": "DESIGN.md Motion update",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-8",
+          "DD-6"
+        ],
+        "files": [
+          "DESIGN.md"
+        ],
+        "dependencies": [
+          "ui-2",
+          "ui-3",
+          "ui-4",
+          "ui-5",
+          "ui-6"
+        ],
+        "status": "done"
+      },
+      {
+        "id": "ui-8",
+        "title": "e2e: motion-alive.spec.ts and cursor test update",
+        "agent": "j-flow-frontend",
+        "spec_refs": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-4",
+          "AC-5",
+          "AC-6",
+          "AC-7",
+          "AC-9"
+        ],
+        "files": [
+          "apps/e2e/tests/motion-alive.spec.ts",
+          "apps/e2e/tests/motion.spec.ts"
+        ],
+        "dependencies": [
+          "ui-2",
+          "ui-3",
+          "ui-4",
+          "ui-5",
+          "ui-6"
+        ],
+        "status": "done"
+      }
+    ]
+  }
+}
