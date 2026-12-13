@@ -88,13 +88,16 @@ test.describe('sections arrive once (AC-1)', () => {
 
   test('the page does not shift while sections arrive (CLS 0)', async ({ page }) => {
     await page.goto('/');
+    // Count only shifts after load: a web font swapping in the header (wider than its Linux
+    // fallback) is a load-time shift this feature does not own.
+    await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => {
       (window as unknown as { cls: number }).cls = 0;
       new PerformanceObserver((list) => {
         for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
           if (!entry.hadRecentInput) (window as unknown as { cls: number }).cls += entry.value;
         }
-      }).observe({ type: 'layout-shift', buffered: true });
+      }).observe({ type: 'layout-shift' });
     });
     for (const id of ['the-builder', 'featured-systems', 'connect']) {
       await jumpTo(page, id);
