@@ -33,6 +33,30 @@ body::before {
   background-size: var(--spacing-margin) var(--spacing-margin);
 }
 
+/* 12-motion-alive AC-6 — the dots around the mouse light up in lime. A 320px
+   layer moved with transform by PointerGlow; its background is the same grid,
+   offset by its own position (set inline) so each lit dot sits on a grid dot.
+   Painted above body::before (same z-index, later in the tree), below content. */
+.pointer-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  z-index: -1;
+  pointer-events: none;
+  /* 1.5px, not the grid's 1px: the lit dots read as the grid brightening, not as a faint tint. */
+  background-image: radial-gradient(circle, var(--primary-container) 1.5px, transparent 1.5px);
+  background-size: var(--spacing-margin) var(--spacing-margin);
+  mask-image: radial-gradient(circle closest-side, #000, transparent);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.pointer-glow[data-active] {
+  opacity: 1;
+}
+
 .app-shell {
   min-height: 100dvh;
   display: grid;

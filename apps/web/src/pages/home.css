@@ -312,6 +312,30 @@
   }
 }
 
+/* 12-motion-alive AC-3: the card lifts and its image zooms inside its frame.
+   Transitions, not keyframes, so leaving mid-way retargets without a jump.
+   The entrance animates the cell and this animates the card inside it, so the
+   two transforms never fight. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card-cell .card {
+    transition:
+      border-color 150ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .project-card-cell .project-card__image {
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .project-card-cell:hover .card {
+    transform: translateY(-4px);
+  }
+
+  .project-card-cell:hover .project-card__image {
+    transform: scale(1.04);
+  }
+}
+
 @media (min-width: 768px) {
   /* Uniform 2-col tier below desktop — weight-based treemap sizing (AC-4)
      is desktop-only (DD-44); tablet/mobile treat every card equally,
@@ -382,10 +406,13 @@
       scrolls within its own card rather than clipping silently */
   }
 
-  .featured-systems__grid .project-card__image {
+  .featured-systems__grid .project-card__media {
     flex: 1;
     min-height: 0;
-    object-fit: cover;
+  }
+
+  .featured-systems__grid .project-card__image {
+    height: 100%;
   }
 }
 
@@ -395,13 +422,19 @@
   gap: 12px;
 }
 
-.project-card__image,
+.project-card__media,
 .project-card__glyph {
   display: block;
   margin-top: var(--spacing-gutter);
 }
 
+/* Clips the hover zoom to the image's own box (12-motion-alive AC-3). */
+.project-card__media {
+  overflow: clip;
+}
+
 .project-card__image {
+  display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
@@ -508,4 +541,99 @@
   .connect[data-seen] .connect__status::after {
     animation: cursor-blink 1s steps(1) 5;
   }
+}
+
+/* 12-motion-alive AC-1, AC-2, AC-7 — sections arrive once. useReveal marks a
+   section 'pending' only when it starts off screen, so hiding its items never
+   shows; 'play' runs one wave: lead (heading, fades while it decodes) at 0,
+   support at 100ms, content at 200ms, project cells by size rank (delays set
+   inline). Fill-mode
+   backwards holds the hidden start during the delay and leaves no transform
+   behind once done. Reduced motion keeps the same timeline as a fade only. */
+.reveal--support {
+  --reveal-delay: 100ms;
+}
+
+.reveal--content {
+  --reveal-delay: 200ms;
+}
+
+[data-reveal='pending'] .reveal {
+  opacity: 0;
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-rise, 12px));
+  }
+}
+
+[data-reveal='play'] .reveal {
+  animation: reveal-fade 500ms var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+
+[data-reveal='play'] .reveal--lead {
+  animation-duration: 600ms;
+}
+
+[data-reveal='play'] .project-card-cell.reveal {
+  animation-duration: 400ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='play'] .reveal {
+    animation-name: reveal-rise;
+  }
+
+  [data-reveal='play'] .project-card-cell.reveal {
+    --reveal-rise: 16px;
+  }
+
+  /* The heading's own motion is the decode, so it fades in place: text that
+     changes inside an element that is still rising counts as a layout shift
+     in Chrome (CLS), which the rise would cause on every decode frame. */
+  [data-reveal='play'] .reveal--lead {
+    animation-name: reveal-fade;
+  }
+}
+
+/* 12-motion-alive AC-4, AC-5 — TerminalText. The real text keeps the box
+   size; the aria-hidden overlay draws the animated string on top of it. */
+.terminal-text {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.terminal-text--running .terminal-text__real {
+  color: transparent;
+}
+
+/* Start-aligned even in a centered heading: centered, every frame's glyph
+   widths would move where the line starts, which Chrome counts as a layout
+   shift. The box is the real text's own width, so a one-line heading lines up. */
+.terminal-text__fx {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  contain: layout paint;
+  text-align: start;
+}
+
+/* The typing cursor is the typed span's end border: the span grows but its
+   start never moves, so the cursor advancing is not a layout shift (CLS). */
+.terminal-text__typed {
+  border-inline-end: 0.6em solid currentColor;
+}
+
+/* While the status line types, its own cursor rides in the overlay. */
+.connect__status:has(.terminal-text--running)::after {
+  visibility: hidden;
 }

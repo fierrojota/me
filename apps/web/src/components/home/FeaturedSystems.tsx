@@ -1,22 +1,37 @@
-import type { CSSProperties } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ProjectCard } from './ProjectCard';
 import { Section } from './Section';
+import { TerminalText } from './TerminalText';
+import { useReveal } from '../../hooks/useReveal';
 import { projects } from '../../data/projects';
 import { treemap } from '../../lib/treemap';
+
+// Card entrance delays by size rank, biggest first (12-motion-alive AC-2). The
+// gaps shrink (90, 70, 60, 50ms) so the group reads as one wave, not a queue;
+// the last card ends at 470 + 400 = 870ms, inside the section's 900ms.
+const CARD_DELAYS_MS = [200, 290, 360, 420, 470];
+const sizeRank = projects.map(
+  (project, i) =>
+    projects.filter((other, j) => other.weight > project.weight || (other.weight === project.weight && j < i)).length,
+);
 
 export function FeaturedSystems() {
   const { t } = useTranslation('home');
   const rects = treemap(projects); // cheap for single-digit N — no memoization needed
+  const ref = useRef<HTMLElement>(null);
+  const phase = useReveal(ref);
 
   return (
-    <Section id="featured-systems" className="featured-systems section--snap">
+    <Section id="featured-systems" className="featured-systems section--snap" ref={ref} reveal={phase}>
       <div className="featured-systems__heading">
         <div>
-          <h2 className="text-headline-lg">{t('featuredSystems.heading')}</h2>
-          <p className="text-body-md">{t('featuredSystems.subcopy')}</p>
+          <h2 className="text-headline-lg reveal reveal--lead">
+            <TerminalText text={t('featuredSystems.heading')} mode="decode" play={phase === 'play'} armed={phase === 'pending'} />
+          </h2>
+          <p className="text-body-md reveal reveal--support">{t('featuredSystems.subcopy')}</p>
         </div>
-        <a href="https://github.com/fierrojota" className="featured-systems__github text-label-md">
+        <a href="https://github.com/fierrojota" className="featured-systems__github text-label-md reveal reveal--support">
           {t('featuredSystems.githubLink')}
         </a>
       </div>
@@ -34,9 +49,10 @@ export function FeaturedSystems() {
             // using voice control who says a phrase they can see would not
             // activate the link. Letting the name derive from the content is
             // more verbose but correct.
-            className="project-card-cell"
+            className="project-card-cell reveal"
             style={
               {
+                '--reveal-delay': `${CARD_DELAYS_MS[sizeRank[index]] ?? CARD_DELAYS_MS[CARD_DELAYS_MS.length - 1]}ms`,
                 '--rect-top': `${rects[index].top}%`,
                 '--rect-left': `${rects[index].left}%`,
                 '--rect-width': `${rects[index].width}%`,

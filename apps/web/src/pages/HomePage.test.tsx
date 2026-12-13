@@ -179,33 +179,39 @@ describe('HomePage', () => {
       expect(screen.getByText(es.connect.status)).toBeInTheDocument();
     });
 
-    it('marks the section seen once the status line is fully on screen, so its cursor blinks then', () => {
+    it('types the status line once it is fully on screen, then marks the section seen so its cursor blinks', () => {
+      // Several sections observe now (12-motion-alive reveals); this test
+      // drives the status line's observer, the one with threshold 1. Reduced
+      // motion makes the typing end at once, so `data-seen` follows directly;
+      // the typing itself is covered in TerminalText.test.tsx.
       let notify: (entries: Partial<IntersectionObserverEntry>[]) => void = () => {};
-      let options: IntersectionObserverInit | undefined;
       const observed: Element[] = [];
       const disconnect = vi.fn();
+      vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
       vi.stubGlobal(
         'IntersectionObserver',
         class {
+          private isStatus: boolean;
           constructor(
             callback: (entries: Partial<IntersectionObserverEntry>[]) => void,
             init?: IntersectionObserverInit,
           ) {
-            notify = callback;
-            options = init;
+            this.isStatus = init?.threshold === 1;
+            if (this.isStatus) notify = callback;
           }
           observe(el: Element) {
-            observed.push(el);
+            if (this.isStatus) observed.push(el);
           }
-          disconnect = disconnect;
+          disconnect = () => {
+            if (this.isStatus) disconnect();
+          };
         },
       );
       try {
         const { container } = renderHomePage();
         const section = container.querySelector('#connect') as HTMLElement;
         expect(section).not.toHaveAttribute('data-seen');
-        expect(observed).toEqual([screen.getByText(es.connect.status)]);
-        expect(options?.threshold).toBe(1);
+        expect(observed).toEqual([screen.getByText(es.connect.status).closest('p')]);
         act(() => notify([{ isIntersecting: false }]));
         expect(section).not.toHaveAttribute('data-seen');
         act(() => notify([{ isIntersecting: true }]));

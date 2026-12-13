@@ -1,16 +1,21 @@
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@me/ui';
 import { Section } from './Section';
+import { TerminalText } from './TerminalText';
+import { useReveal } from '../../hooks/useReveal';
 import { builderProfile } from '../../data/builder';
 import builderPhoto from '../../assets/the-builder.webp';
 import builderPhotoSmall from '../../assets/the-builder-512.webp';
 
 export function Builder() {
   const { t } = useTranslation('home');
+  const ref = useRef<HTMLElement>(null);
+  const phase = useReveal(ref);
 
   return (
-    <Section id="the-builder" className="builder section--snap">
-      <div className="builder__image-wrap">
+    <Section id="the-builder" className="builder section--snap" ref={ref} reveal={phase}>
+      <div className="builder__image-wrap reveal reveal--content">
         <img
           className="builder__image"
           src={builderPhoto}
@@ -27,8 +32,10 @@ export function Builder() {
         />
       </div>
       <div className="builder__content">
-        <h2 className="text-headline-lg">{t('builder.heading')}</h2>
-        <ul className="builder__facts text-body-md">
+        <h2 className="text-headline-lg reveal reveal--lead">
+          <TerminalText text={t('builder.heading')} mode="decode" play={phase === 'play'} armed={phase === 'pending'} />
+        </h2>
+        <ul className="builder__facts text-body-md reveal reveal--support">
           <li>
             {t(builderProfile.roleKey)}{' '}
             <a href={builderProfile.company.url} target="_blank" rel="noopener noreferrer">
@@ -40,8 +47,8 @@ export function Builder() {
           <li>{t(builderProfile.humanKey)}</li>
           <li>{t(builderProfile.pillarsKey)}</li>
         </ul>
-        <blockquote className="builder__quote text-body-lg">{t(builderProfile.quoteKey)}</blockquote>
-        <div className="builder__stats">
+        <blockquote className="builder__quote text-body-lg reveal reveal--support">{t(builderProfile.quoteKey)}</blockquote>
+        <div className="builder__stats reveal reveal--content">
           {builderProfile.stats.map((stat) => (
             <Card key={stat.titleKey}>
               <h3 className="text-body-lg">{t(stat.titleKey)}</h3>

@@ -97,9 +97,10 @@ test.describe('feedback (AC-4, AC-5)', () => {
 
   test('project card borders ease in over 150ms', async ({ page }) => {
     await page.goto('/');
+    // 12-motion-alive adds the 200ms hover lift on the same element.
     const card = await style(page, '.project-card-cell .card');
-    expect(card.transitionProperty).toBe('border-color');
-    expect(card.transitionDuration).toBe('0.15s');
+    expect(card.transitionProperty).toBe('border-color, transform');
+    expect(card.transitionDuration).toBe('0.15s, 0.2s');
   });
 });
 

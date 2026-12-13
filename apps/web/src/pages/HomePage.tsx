@@ -6,6 +6,7 @@ import { Hero } from '../components/home/Hero';
 import { Builder } from '../components/home/Builder';
 import { FeaturedSystems } from '../components/home/FeaturedSystems';
 import { Connect } from '../components/home/Connect';
+import { PointerGlow } from '../components/home/PointerGlow';
 
 export function HomePage() {
   const { hash } = useLocation();
@@ -27,6 +28,7 @@ export function HomePage() {
 
   return (
     <>
+      <PointerGlow />
       <Header />
       <main>
         <Hero />

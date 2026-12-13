@@ -1,24 +1,28 @@
 import iconUrl from '../../assets/icon-64.png';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { TerminalText } from './TerminalText';
+import { useReveal } from '../../hooks/useReveal';
 
 export function Connect() {
   const { t } = useTranslation('home');
   const sectionRef = useRef<HTMLElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
+  const phase = useReveal(sectionRef);
+  const [statusSeen, setStatusSeen] = useState(false);
 
-  // Marks the section seen the first time the status line is fully on screen,
-  // so its cursor blinks when someone is there to see it (11-motion AC-8).
-  // Watching the line, not the section: on phones half the section is on
-  // screen well before the line is.
+  // The first time the status line is fully on screen it types itself
+  // (12-motion-alive AC-5); when the typing ends the section is marked seen,
+  // so the cursor then blinks 5 times (11-motion AC-8). Watching the line,
+  // not the section: on phones half the section is on screen well before the
+  // line is.
   useEffect(() => {
-    const section = sectionRef.current;
     const status = statusRef.current;
-    if (!section || !status) return;
+    if (!status) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
-        section.dataset.seen = '';
+        setStatusSeen(true);
         observer.disconnect();
       },
       { threshold: 1 },
@@ -26,6 +30,10 @@ export function Connect() {
     observer.observe(status);
     return () => observer.disconnect();
   }, []);
+
+  const markSeen = () => {
+    if (sectionRef.current) sectionRef.current.dataset.seen = '';
+  };
 
   return (
     // Hand-rolled — NOT <Section>. Replicates Section's own className-building
@@ -35,16 +43,20 @@ export function Connect() {
     // See DD-38: a one-off escape hatch for Connect only — Hero/Builder/
     // FeaturedSystems (Section's other 3 consumers) are untouched and keep
     // using the shared primitive exactly as before.
-    <section id="connect" className="section connect section--snap" ref={sectionRef}>
+    <section id="connect" className="section connect section--snap" ref={sectionRef} data-reveal={phase}>
       <div className="container-max">
         <div className="connect__card">
-          <h2 className="text-headline-lg">{t('connect.headline')}</h2>
-          <p className="connect__subtitle text-body-md">{t('connect.subtitle')}</p>
-          <div className="connect__actions">
+          <h2 className="text-headline-lg reveal reveal--lead">
+            <TerminalText text={t('connect.headline')} mode="decode" play={phase === 'play'} armed={phase === 'pending'} />
+          </h2>
+          <p className="connect__subtitle text-body-md reveal reveal--support">{t('connect.subtitle')}</p>
+          <div className="connect__actions reveal reveal--content">
             <a href="mailto:connect@fierrojota.com" className="btn btn--primary">
               {t('connect.email')}
             </a>
-            <p className="connect__status text-label-sm" ref={statusRef}>{t('connect.status')}</p>
+            <p className="connect__status text-label-sm" ref={statusRef}>
+              <TerminalText text={t('connect.status')} mode="type" play={statusSeen} armed onDone={markSeen} />
+            </p>
           </div>
         </div>
       </div>
