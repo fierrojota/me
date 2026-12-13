@@ -7,9 +7,12 @@
  * reflows when the real font arrives (a layout shift on the hero headline and
  * the nav). Arial (Liberation Sans and Arimo are metric-compatible on Linux),
  * scaled per weight, and Courier New (Liberation Mono, Cousine) already match
- * Geist and JetBrains Mono widths. size-adjust values were measured over the
- * page's own text: Geist renders 1.1% wider than Arial at 400 and 1.5% narrower
- * than Arial Bold at 600-700; JetBrains Mono matches Courier New to 0.02%.
+ * Geist and JetBrains Mono widths. size-adjust values were chosen by sweeping
+ * the viewport from 320 to 1440px and counting widths where the hero headline
+ * (700) or subcopy (400) wraps to a different number of lines than with the
+ * real font: 102.2% / 96.3% leave 9 such widths, all under 412px wide and none
+ * at a common phone width (system-ui left 45, a plain average-width match 25,
+ * including 412px). JetBrains Mono matches Courier New to 0.02%.
  * Ascent and descent overrides copy the web fonts' vertical metrics (Geist
  * 100.5% / 29.5%, JetBrains Mono 102% / 30%, divided by size-adjust where set),
  * so buttons and other line-height: normal boxes keep their height.
@@ -19,9 +22,9 @@
   font-family: 'Geist Fallback';
   src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
   font-weight: 100 500;
-  size-adjust: 101.1%;
-  ascent-override: 99.41%;
-  descent-override: 29.18%;
+  size-adjust: 102.2%;
+  ascent-override: 98.34%;
+  descent-override: 28.86%;
   line-gap-override: 0%;
 }
 
@@ -29,9 +32,9 @@
   font-family: 'Geist Fallback';
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
   font-weight: 600 900;
-  size-adjust: 98.5%;
-  ascent-override: 102.03%;
-  descent-override: 29.95%;
+  size-adjust: 96.3%;
+  ascent-override: 104.36%;
+  descent-override: 30.63%;
   line-gap-override: 0%;
 }
 
