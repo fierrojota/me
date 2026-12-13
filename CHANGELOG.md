@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [07-brand-alignment] Unused `lib/quarter.ts` (the availability-quarter text it fed is gone)
 
 ### Fixed
+- Project cards on phones and tablets reveal one by one as each reaches the viewport (right column 60ms behind), instead of finishing the desktop wave before the lower rows are scrolled to
+- `/.well-known/*` answers 404 instead of the site's HTML: Lighthouse's ARD audit read the HTML as a broken agent manifest; the site publishes none, so the audit is now not applicable
 - Web fonts no longer shift the page when they swap in: metric-matched fallback faces (Arial and Courier New, or their Linux metric twins) with `size-adjust` and ascent/descent overrides measured against Geist and JetBrains Mono. Removes the load-time shift on the hero headline and the header nav (CLS from load 0 on macOS and Linux)
 - [09-audit-fixes] Missing files under `/assets/` no longer carry the one-year `immutable` cache header: `vercel.json` moves to phase-based `routes` and sets it only on files that exist (`handle: hit`)
 - [11-motion] Opening a section link (such as `/#connect`) lands on the section at once, with the nav indicator already under it, instead of sliding through every section

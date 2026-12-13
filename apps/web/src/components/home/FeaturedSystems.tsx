@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from 'react';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ProjectCard } from './ProjectCard';
 import { Section } from './Section';
@@ -15,6 +15,36 @@ const sizeRank = projects.map(
   (project, i) =>
     projects.filter((other, j) => other.weight > project.weight || (other.weight === project.weight && j < i)).length,
 );
+
+// Below 1024px the cards stack in two columns that run several screens long,
+// so a section-wide wave would finish before the lower rows are scrolled to.
+// There each card reveals on its own as it reaches the viewport; the right
+// column trails by 60ms so a row still reads as one beat. At desktop sizes the
+// whole grid is on screen at once and the section's wave (above) drives it.
+function CardCell({ index, style, href, children }: { index: number; style: CSSProperties; href: string; children: ReactNode }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const phase = useReveal(ref);
+  return (
+    <a
+      ref={ref}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      // No aria-label: it was set to the title alone, which overrode the
+      // card's visible text and left the accessible name ("AURA") not
+      // containing what a user actually reads ("[ PRODUCT ] AURA Master
+      // Your Soul — ..."). That breaks WCAG 2.5.3 Label in Name: someone
+      // using voice control who says a phrase they can see would not
+      // activate the link. Letting the name derive from the content is
+      // more verbose but correct.
+      className="project-card-cell reveal"
+      data-card={phase}
+      style={{ ...style, '--card-delay': `${(index % 2) * 60}ms` } as CSSProperties}
+    >
+      {children}
+    </a>
+  );
+}
 
 export function FeaturedSystems() {
   const { t } = useTranslation('home');
@@ -37,19 +67,10 @@ export function FeaturedSystems() {
       </div>
       <div className="grid featured-systems__grid">
         {projects.map((project, index) => (
-          <a
+          <CardCell
             key={project.id}
+            index={index}
             href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            // No aria-label: it was set to the title alone, which overrode the
-            // card's visible text and left the accessible name ("AURA") not
-            // containing what a user actually reads ("[ PRODUCT ] AURA Master
-            // Your Soul — ..."). That breaks WCAG 2.5.3 Label in Name: someone
-            // using voice control who says a phrase they can see would not
-            // activate the link. Letting the name derive from the content is
-            // more verbose but correct.
-            className="project-card-cell reveal"
             style={
               {
                 '--reveal-delay': `${CARD_DELAYS_MS[sizeRank[index]] ?? CARD_DELAYS_MS[CARD_DELAYS_MS.length - 1]}ms`,
@@ -75,7 +96,7 @@ export function FeaturedSystems() {
                  capped by container-max (1280px), hence the px form. */
               imageSizes={`(max-width: 819px) 92vw, (max-width: 1279px) ${rects[index].width}vw, ${Math.round(rects[index].width * 12.8)}px`}
             />
-          </a>
+          </CardCell>
         ))}
       </div>
     </Section>

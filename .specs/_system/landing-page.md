@@ -491,6 +491,8 @@ pointer glow, with the reason (owner decision, 2026-12-12)
   hero headline stays the LCP element
 - JS added stays under 2 kB gzip
 
+**Amended 2026-12-13:** below 1024px, where the cards stack in two columns several screens long, each card reveals on its own as it reaches the viewport (the right column 60ms behind its row) instead of riding the section's wave; AC-2's size-ordered wave applies at desktop sizes. `/.well-known/*` answers 404 instead of the SPA shell, so agent-discovery probes (Lighthouse's ARD audit) see that the site publishes no agent resources.
+
 **Overrides 11-motion's rejections (owner decision, 2026-12-12):** reveal-on-scroll for sections and zoom on project images now move; the pointer glow is the one ambient exception. Sections already on screen at load, or with JS off, are never hidden.
 
 <!-- next feature entries are appended above this line -->

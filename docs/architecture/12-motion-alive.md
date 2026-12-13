@@ -36,6 +36,6 @@ print                pending sections and overlays reset to the real text       
 
 ## Known gaps
 
-- On phones the card wave starts when the section enters, so lower cards may finish before they are scrolled into view.
+- ~~On phones the card wave starts when the section enters, so lower cards may finish before they are scrolled into view.~~ Fixed 2026-12-13: below 1024px each card has its own `useReveal` (`data-card`) and rises as it reaches the viewport, the right column 60ms behind; the section wave drives cards only at desktop sizes.
 - A section jumped over instantly (End key, `scrollTo`) stays pending until scrolled back into view; it is off screen meanwhile.
 - Real Windows Chrome not tested; classic scrollbars were forced in Chromium on macOS.

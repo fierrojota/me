@@ -604,6 +604,30 @@
   }
 }
 
+/* Below 1024px each card reveals on its own (FeaturedSystems CardCell), so the
+   section-wide wave above stops applying to cards there. */
+@media (max-width: 1023px) {
+  [data-reveal] .project-card-cell.reveal {
+    opacity: 1;
+    animation: none;
+  }
+
+  .featured-systems .project-card-cell[data-card='pending'] {
+    opacity: 0;
+  }
+
+  .featured-systems .project-card-cell[data-card='play'] {
+    animation: reveal-fade 400ms var(--ease-out) var(--card-delay, 0ms) backwards;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .featured-systems .project-card-cell[data-card='play'] {
+    --reveal-rise: 16px;
+    animation-name: reveal-rise;
+  }
+}
+
 /* At desktop sizes the Builder's bottom row (photo and stats) ends a couple of
    px above the section's fixed-height edge, so a 12px rise would overflow it
    for ~300ms; with classic scrollbars (Windows) the section's last-resort
@@ -653,7 +677,8 @@
    at opacity 0 and the status line transparent. Last in the file so it wins
    over the TerminalText rules above at equal specificity. */
 @media print {
-  [data-reveal='pending'] .reveal {
+  [data-reveal='pending'] .reveal,
+  .featured-systems .project-card-cell[data-card='pending'] {
     opacity: 1;
   }
 

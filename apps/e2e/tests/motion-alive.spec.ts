@@ -107,6 +107,47 @@ test.describe('sections arrive once (AC-1)', () => {
   });
 });
 
+test.describe('card reveal on phones', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  const cardPhases = (page: Page) =>
+    page.locator('.project-card-cell').evaluateAll((cells) =>
+      cells.map((cell) => ({ phase: cell.getAttribute('data-card'), opacity: getComputedStyle(cell).opacity })),
+    );
+
+  test('each card waits for its own row, then rises into view', async ({ page }) => {
+    await page.goto('/');
+    await jumpTo(page, 'featured-systems');
+    // The first row reaches the viewport; the last card, several screens down, waits.
+    await expect.poll(async () => (await cardPhases(page))[0]!.phase).toBe('play');
+    let phases = await cardPhases(page);
+    expect(phases.at(-1)).toEqual({ phase: 'pending', opacity: '0' });
+
+    const last = page.locator('.project-card-cell').last();
+    await last.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 200, behavior: 'instant' }));
+    await expect.poll(async () => (await cardPhases(page)).at(-1)!.phase).toBe('play');
+    const anim = await last.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { name: s.animationName, delay: s.animationDelay, duration: s.animationDuration };
+    });
+    expect(anim).toEqual({ name: 'reveal-rise', delay: '0s', duration: '0.4s' });
+    await expect.poll(async () => (await cardPhases(page)).at(-1)!.opacity).toBe('1');
+
+    // Right column trails its row by 60ms.
+    expect(await page.locator('.project-card-cell').nth(1).evaluate((el) => getComputedStyle(el).getPropertyValue('--card-delay'))).toBe('60ms');
+  });
+
+  test('the section wave does not drive cards on phones', async ({ page }) => {
+    await page.goto('/');
+    await jumpTo(page, 'featured-systems');
+    await expect.poll(() => phase(page, 'featured-systems')).toBe('play');
+    const delays = await page.locator('.project-card-cell').evaluateAll((cells) =>
+      cells.map((cell) => getComputedStyle(cell).animationDelay),
+    );
+    expect(delays.every((d) => d === '0s' || d === '0.06s')).toBe(true);
+  });
+});
+
 test.describe('card wave (AC-2)', () => {
   test('cards enter biggest first with shrinking gaps, all done by 900ms', async ({ page }) => {
     await page.goto('/');
