@@ -12,8 +12,9 @@ Visitor on desktop (mouse) or phone (touch); visitor with reduced motion.
 
 ### AC-1 Sections arrive once
 **Given** The Builder, Featured Systems or Connect section enters the viewport for the first time
-**Then** its heading rises 16px and fades in over 600ms; the subcopy follows at +100ms and the
-content at +200ms (fade + 12px rise, 500ms); the whole section settles within 900ms
+**Then** its heading fades in over 600ms (amended at build: it fades in place while it decodes
+instead of rising 16px, see qa-report); the subcopy follows at +100ms and the content at +200ms
+(fade + 12px rise, 500ms); everything but the heading's decode (1100ms, AC-4) settles within 900ms
 **And** it never animates again during that page load
 **And** a section already on screen at load appears without animation
 **And** with JavaScript off or failed, every section is visible
@@ -83,7 +84,7 @@ pointer glow; changes to the hero entrance, buttons, menu or nav indicator from 
 - Fast scroll past several sections: each ends fully visible; nothing stays hidden
 - Landing on /#featured-systems or /#connect: that section shows at once, the rest still arrive
 - Resize between phone and desktop mid-visit: no stuck hidden state
-- Mobile: sections taller than the screen start their entrance when their top quarter is visible
+- Every section starts its entrance when its top edge reaches 80% of the viewport height (so a tall mobile section starts once its top fifth of a screen is showing)
 
 ## Risks
 - Scroll reveals hide content until seen; a bug there hides the page. Mitigation: hidden state

@@ -16,7 +16,7 @@ const jumpTo = (page: Page, id: string) =>
 test.describe('sections arrive once (AC-1)', () => {
   test('a section below the fold waits hidden, then plays and ends fully visible', async ({ page }) => {
     await page.goto('/');
-    expect(await phase(page, 'the-builder')).toBe('pending');
+    await expect(page.locator('#the-builder')).toHaveAttribute('data-reveal', 'pending');
     expect(new Set(await opacities(page, 'the-builder'))).toEqual(new Set(['0']));
 
     await jumpTo(page, 'the-builder');
@@ -26,10 +26,11 @@ test.describe('sections arrive once (AC-1)', () => {
 
   test('a section on screen at load shows at once and never animates', async ({ page }) => {
     await page.goto('/#connect');
+    await expect(page.locator('#the-builder')).toHaveAttribute('data-reveal', 'pending');
     expect(await phase(page, 'connect')).toBe('idle');
     expect(new Set(await opacities(page, 'connect'))).toEqual(new Set(['1']));
     expect(await page.locator('#connect h2').evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
-    expect(await phase(page, 'the-builder')).toBe('pending');
+    await expect(page.locator('#the-builder')).toHaveAttribute('data-reveal', 'pending');
   });
 
   test('scrolling fast to the bottom leaves every section fully visible', async ({ page }) => {
@@ -44,6 +45,45 @@ test.describe('sections arrive once (AC-1)', () => {
       expect(await phase(page, id), id).not.toBe('pending');
       expect(new Set(await opacities(page, id)), id).toEqual(new Set(['1']));
     }
+  });
+
+  for (const [width, height] of [
+    [1024, 768],
+    [1280, 720],
+    [1440, 900],
+  ]) {
+    test(`at ${width}x${height} no section overflows its fixed height while it arrives`, async ({ page }) => {
+      // A rise that pushes content past a fixed-height section would flash its
+      // last-resort scrollbar (classic scrollbars) and reflow it: a layout shift.
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      for (const id of ['the-builder', 'featured-systems', 'connect']) {
+        await jumpTo(page, id);
+        const worst = await page.evaluate(async (target) => {
+          const el = document.getElementById(target)!;
+          let max = 0;
+          const end = performance.now() + 1000;
+          while (performance.now() < end) {
+            max = Math.max(max, el.scrollHeight - el.clientHeight);
+            await new Promise(requestAnimationFrame);
+          }
+          return max;
+        }, id);
+        expect(worst, id).toBe(0);
+      }
+    });
+  }
+
+  test('printing before scrolling shows every section and the whole status line', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#the-builder')).toHaveAttribute('data-reveal', 'pending');
+    await page.emulateMedia({ media: 'print' });
+    for (const id of ['the-builder', 'featured-systems', 'connect']) {
+      expect(new Set(await opacities(page, id)), id).toEqual(new Set(['1']));
+    }
+    const status = page.locator('.connect__status .terminal-text__real');
+    expect(await status.evaluate((el) => getComputedStyle(el).color)).not.toBe('rgba(0, 0, 0, 0)');
+    expect(await page.locator('.connect__status .terminal-text__fx').evaluate((el) => getComputedStyle(el).display)).toBe('none');
   });
 
   test('the page does not shift while sections arrive (CLS 0)', async ({ page }) => {
@@ -101,6 +141,26 @@ test.describe('card hover (AC-3)', () => {
     expect(await cell.locator('.project-card__media').evaluate((el) => getComputedStyle(el).overflow)).toBe('clip');
   });
 
+  test('leaving mid-lift reverses from where the card is, without a jump', async ({ page }) => {
+    await page.goto('/#featured-systems');
+    const card = page.locator('.project-card-cell').first().locator('.card');
+    const lift = () => card.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
+    await page.locator('.project-card-cell').first().hover();
+    await page.waitForTimeout(60);
+    const before = await lift();
+    expect(before).toBeLessThan(0);
+    expect(before).toBeGreaterThan(-4);
+    await page.mouse.move(5, 5);
+    const samples: number[] = [];
+    for (let i = 0; i < 12; i++) {
+      samples.push(await lift());
+      await page.waitForTimeout(20);
+    }
+    expect(Math.abs(samples[0] - before)).toBeLessThan(1.5);
+    for (let i = 1; i < samples.length; i++) expect(samples[i]).toBeGreaterThanOrEqual(samples[i - 1] - 0.01);
+    await expect.poll(lift).toBe(0);
+  });
+
   test('touch devices get no lift or zoom', async ({ browser }) => {
     const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
@@ -129,7 +189,10 @@ test.describe('terminal text (AC-4, AC-5)', () => {
         fx: el.querySelector('.terminal-text__fx')?.textContent ?? null,
       }));
       heights.add(sample.h);
-      if (sample.fx !== null && sample.fx !== final) scrambled = true;
+      if (sample.fx !== null && sample.fx !== final) {
+        if (!scrambled) await expect(heading).toMatchAriaSnapshot(`- heading "${final}" [level=2]`);
+        scrambled = true;
+      }
       await page.waitForTimeout(60);
     }
     expect(scrambled).toBe(true);
@@ -142,10 +205,25 @@ test.describe('terminal text (AC-4, AC-5)', () => {
   test('the status line types itself, then the cursor blinks', async ({ page }) => {
     await page.goto('/');
     const fx = page.locator('.connect__status .terminal-text__fx');
+    // Timed inside the page (first typed character to data-seen), so the
+    // test runner's own polling and load do not count.
+    await page.evaluate(() => {
+      const w = window as unknown as { typing: { first?: number; seen?: number } };
+      w.typing = {};
+      const section = document.getElementById('connect')!;
+      new MutationObserver(() => {
+        const typed = section.querySelector('.connect__status .terminal-text__fx')?.textContent ?? '';
+        if (w.typing.first === undefined && typed.length > 0) w.typing.first = performance.now();
+        if (w.typing.seen === undefined && section.hasAttribute('data-seen')) w.typing.seen = performance.now();
+      }).observe(section, { subtree: true, childList: true, characterData: true, attributes: true });
+    });
     await jumpTo(page, 'connect');
     await expect.poll(async () => (await fx.textContent())?.length ?? 0).toBeGreaterThan(3);
     expect(await page.locator('#connect').getAttribute('data-seen')).toBeNull();
     await expect(page.locator('#connect')).toHaveAttribute('data-seen', '', { timeout: 3000 });
+    // ~30 characters at 40ms each: about 1.2s.
+    const typing = await page.evaluate(() => (window as unknown as { typing: { first: number; seen: number } }).typing);
+    expect(typing.seen - typing.first).toBeLessThan(1300);
     await expect(fx).toHaveCount(0);
     await expect(page.locator('.connect__status')).toMatchAriaSnapshot('- paragraph: esperando conexión entrante...');
   });

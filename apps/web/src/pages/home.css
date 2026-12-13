@@ -604,6 +604,17 @@
   }
 }
 
+/* At desktop sizes the Builder's bottom row (photo and stats) ends a couple of
+   px above the section's fixed-height edge, so a 12px rise would overflow it
+   for ~300ms; with classic scrollbars (Windows) the section's last-resort
+   scrollbar would flash in and reflow the content (CLS). It fades in place. */
+@media (min-width: 1024px) {
+  .builder[data-reveal='play'] .reveal--content {
+    animation-name: reveal-fade;
+  }
+}
+
+
 /* 12-motion-alive AC-4, AC-5 — TerminalText. The real text keeps the box
    size; the aria-hidden overlay draws the animated string on top of it. */
 .terminal-text {
@@ -636,4 +647,21 @@
 /* While the status line types, its own cursor rides in the overlay. */
 .connect__status:has(.terminal-text--running)::after {
   visibility: hidden;
+}
+
+/* Printing before scrolling would otherwise leave every section not yet seen
+   at opacity 0 and the status line transparent. Last in the file so it wins
+   over the TerminalText rules above at equal specificity. */
+@media print {
+  [data-reveal='pending'] .reveal {
+    opacity: 1;
+  }
+
+  .terminal-text__fx {
+    display: none;
+  }
+
+  .terminal-text--running .terminal-text__real {
+    color: inherit;
+  }
 }

@@ -12,10 +12,10 @@ tasks_status: approved
 tasks_approved_at: 2026-12-12
 build_status: completed
 build_completed_at: 2026-12-12
-qa_status: pending
-qa_completed_at:
-review_status: pending
-review_approved_at:
+qa_status: green
+qa_completed_at: 2026-12-12
+review_status: approved
+review_approved_at: 2026-12-12
 finish_status: pending
 
-current_phase: qa
+current_phase: finish

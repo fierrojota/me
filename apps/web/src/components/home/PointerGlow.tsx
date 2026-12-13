@@ -15,7 +15,7 @@ export function PointerGlow() {
 
   useEffect(() => {
     const glow = ref.current;
-    if (!glow || !window.matchMedia) return;
+    if (!glow) return;
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -53,8 +53,12 @@ export function PointerGlow() {
       glow.dataset.active = '';
       if (!raf) raf = requestAnimationFrame(paint);
     };
+    // Leaving the window resets placement, so on the way back in the glow
+    // appears where the pointer is instead of sliding over from where it left.
     const onOut = (event: MouseEvent) => {
-      if (!event.relatedTarget) delete glow.dataset.active;
+      if (event.relatedTarget) return;
+      delete glow.dataset.active;
+      placed = false;
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });

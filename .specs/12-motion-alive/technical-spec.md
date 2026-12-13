@@ -8,7 +8,7 @@ New hook `apps/web/src/hooks/useReveal.ts`: `useReveal(ref) → 'idle' | 'pendin
   positions are final when it measures.
 - If the section intersects the viewport at that moment: stays `idle` (no hidden state, no animation).
 - Otherwise: `pending`, and one IntersectionObserver (`rootMargin: '0px 0px -20% 0px'`, threshold 0)
-  flips it to `play` once, then disconnects. -20% = the top fifth of a tall mobile section is on screen.
+  flips it to `play` once, then disconnects: it fires when the section's top edge reaches 80% of the viewport height.
 - Sections render `data-reveal={phase}`. CSS hides items only under `[data-reveal='pending']`,
   so no JS = `idle`-equivalent markup = everything visible.
 - Used by Builder, FeaturedSystems (through `Section`, which now takes `ref` and `reveal` props)
@@ -18,7 +18,7 @@ New hook `apps/web/src/hooks/useReveal.ts`: `useReveal(ref) → 'idle' | 'pendin
 Items carry `.reveal` plus a `--reveal-delay`:
 | Item | Delay | Motion |
 |---|---|---|
-| h2 (lead) | 0 | opacity 0→1, translateY 16px→0, 600ms `--ease-out` |
+| h2 (lead) | 0 | opacity 0→1, 600ms `--ease-out`; no rise (built: text changing inside a rising element counts as CLS) |
 | subcopy / quote / facts | 100ms | opacity, 12px, 500ms |
 | content (Builder photo + stats, Connect actions) | 200ms | opacity, 12px, 500ms |
 | project cells, by weight rank | 200, 290, 360, 420, 470ms | opacity, 16px, 400ms |
@@ -41,8 +41,10 @@ transparent` while running) and an `aria-hidden` overlay span (`position: absolu
 overflow: clip`) with the animated string. Box size comes from the real text, so no layout shift;
 assistive tech reads the real text once.
 - decode: 1100ms rAF loop (600ms in the first build; raised after owner review); resolved prefix = progress × length; unresolved chars swap every 50ms
-  among `A–Z 0–9 _ # / < >`; `_` and spaces stay fixed.
+  among `A–Z 0–9 # / < >`; `_` and spaces stay fixed.
 - type: one char per 40ms (status line ~30 chars ≈ 1.2s) with a block cursor in the overlay.
+- `armed` (status line only): before `play`, shows the starting frame (empty line plus cursor)
+  instead of the final text, so the line does not flash whole before typing.
 - When done (or under reduced motion, or `play` false at mount): overlay removed, real text
   colored, `onDone` called.
 Headings: Builder, Featured Systems and Connect `h2` wrap their text in `TerminalText decode`,
@@ -52,8 +54,8 @@ Headings: Builder, Featured Systems and Connect `h2` wrap their text in `Termina
 ### DD-5 Pointer glow (AC-6)
 New `apps/web/src/components/home/PointerGlow.tsx`, rendered by HomePage: one fixed
 `div.pointer-glow` (`aria-hidden`, `pointer-events: none`, 320×320, z-index -1 above the dot grid),
-background = the same dot grid in `--primary-container`, `mask-image: radial-gradient(circle,
-#000, transparent 70%)`.
+background = the same dot grid in `--primary-container` (1.5px dots), `mask-image:
+radial-gradient(circle closest-side, #000, transparent)`.
 - Mounts its listeners only if `matchMedia('(hover: hover) and (pointer: fine)')` and no reduced motion.
 - `pointermove` (passive) stores the target; a rAF loop lerps (factor 0.18) and writes
   `transform: translate3d(x-160px, y-160px, 0)` plus `background-position: -(x-160)px -(y-160)px`

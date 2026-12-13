@@ -33,7 +33,7 @@ export function Builder() {
       </div>
       <div className="builder__content">
         <h2 className="text-headline-lg reveal reveal--lead">
-          <TerminalText text={t('builder.heading')} mode="decode" play={phase === 'play'} armed={phase === 'pending'} />
+          <TerminalText text={t('builder.heading')} mode="decode" play={phase === 'play'} />
         </h2>
         <ul className="builder__facts text-body-md reveal reveal--support">
           <li>

@@ -27,7 +27,7 @@ export function FeaturedSystems() {
       <div className="featured-systems__heading">
         <div>
           <h2 className="text-headline-lg reveal reveal--lead">
-            <TerminalText text={t('featuredSystems.heading')} mode="decode" play={phase === 'play'} armed={phase === 'pending'} />
+            <TerminalText text={t('featuredSystems.heading')} mode="decode" play={phase === 'play'} />
           </h2>
           <p className="text-body-md reveal reveal--support">{t('featuredSystems.subcopy')}</p>
         </div>

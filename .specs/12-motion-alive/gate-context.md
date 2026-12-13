@@ -18,3 +18,9 @@
 
 [BUILD] amended 2026-12-12
   → owner review: heading decode 600ms read too fast; raised to 1100ms (AC-4 amended)
+
+[QA] green 2026-12-12
+  → automated checks pass; owner confirmed review/web.md 1–8 after the decode change; live Lighthouse pending deploy
+
+[REVIEW] approved 2026-12-12
+  → 0 critical, 2 major, 5 minor; all fixed: Builder bottom row fades on desktop (no overflow during entrance), print shows unseen sections, glow re-places on re-entry, matchMedia stub in tests, armed only on the status line, tighter e2e, spec/DESIGN drift amended

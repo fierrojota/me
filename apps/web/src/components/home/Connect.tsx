@@ -47,7 +47,7 @@ export function Connect() {
       <div className="container-max">
         <div className="connect__card">
           <h2 className="text-headline-lg reveal reveal--lead">
-            <TerminalText text={t('connect.headline')} mode="decode" play={phase === 'play'} armed={phase === 'pending'} />
+            <TerminalText text={t('connect.headline')} mode="decode" play={phase === 'play'} />
           </h2>
           <p className="connect__subtitle text-body-md reveal reveal--support">{t('connect.subtitle')}</p>
           <div className="connect__actions reveal reveal--content">
