@@ -40,7 +40,7 @@ play onDone?>`. Renders the real text in a span (stays in the DOM, sized normall
 transparent` while running) and an `aria-hidden` overlay span (`position: absolute; inset: 0;
 overflow: clip`) with the animated string. Box size comes from the real text, so no layout shift;
 assistive tech reads the real text once.
-- decode: 600ms rAF loop; resolved prefix = progress × length; unresolved chars swap every 50ms
+- decode: 1100ms rAF loop (600ms in the first build; raised after owner review); resolved prefix = progress × length; unresolved chars swap every 50ms
   among `A–Z 0–9 _ # / < >`; `_` and spaces stay fixed.
 - type: one char per 40ms (status line ~30 chars ≈ 1.2s) with a block cursor in the overlay.
 - When done (or under reduced motion, or `play` false at mount): overlay removed, real text

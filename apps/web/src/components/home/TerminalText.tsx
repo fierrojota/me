@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { terminalFrame, type TerminalMode } from '../../lib/terminal-frame';
 
-const DECODE_MS = 600;
+const DECODE_MS = 1100; // owner review: 600ms read too fast to see the glyphs resolve
 const TYPE_MS_PER_CHAR = 40;
 const SWAP_MS = 50;
 

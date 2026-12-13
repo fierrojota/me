@@ -34,7 +34,7 @@ and the lime border eases in as today
 
 ### AC-4 Headings decode
 **Given** the Builder, Featured Systems or Connect heading arrives (AC-1)
-**Then** its characters cycle through terminal glyphs and resolve left to right within 600ms
+**Then** its characters cycle through terminal glyphs and resolve left to right within 1100ms (amended 2026-12-12 after owner review: 600ms read too fast)
 **And** the heading's box does not change size while decoding (no layout shift)
 **And** assistive technology reads the final heading text only, once
 **And** the hero headline is not affected

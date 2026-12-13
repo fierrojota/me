@@ -31,7 +31,7 @@ describe('TerminalText (12-motion-alive AC-4, AC-5)', () => {
     expect(screen.getByRole('heading', { name: 'SISTEMAS' })).toBeInTheDocument();
 
     rerender(<h2><TerminalText text="SISTEMAS" mode="decode" play armed onDone={onDone} /></h2>);
-    act(() => vi.advanceTimersByTime(300));
+    act(() => vi.advanceTimersByTime(800));
     expect(fx()).not.toBeNull();
     expect(onDone).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(400));

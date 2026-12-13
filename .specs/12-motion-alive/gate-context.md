@@ -15,3 +15,6 @@
 
 [BUILD] completed 2026-12-12
   → 8/8 tasks; deviation: section headings fade while decoding instead of rising (text changing inside a rising element counts as CLS in Chrome); decode overlay start-aligned for the same reason; typing cursor drawn as the typed span end border; pointer-glow dots 1.5px
+
+[BUILD] amended 2026-12-12
+  → owner review: heading decode 600ms read too fast; raised to 1100ms (AC-4 amended)

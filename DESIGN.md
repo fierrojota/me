@@ -200,7 +200,7 @@ Settled in 11-motion with Emil Kowalski's skills (`find-animation-opportunities`
 | Sections (Builder, Featured Systems, Connect) | once per page load, the first time a section's top fifth is on screen: heading fades in over 600ms while it decodes (no rise: changing text inside a moving element would count as layout shift), support at 100ms and content at 200ms rise 12px over 500ms; a section already on screen at load never animates | Delight, once per visit |
 | Project cards, entrance | wave by size, biggest first, at 200 / 290 / 360 / 420 / 470ms, rise 16px over 400ms; ends by 870ms | Delight, once per visit |
 | Project cards, hover | on hover-capable pointers the card lifts 4px (200ms) and its image scales to 1.04 inside its frame (400ms) | Feedback |
-| Section headings | decode: glyphs resolve left to right over 600ms as the section arrives; the real text sizes the box and is what assistive tech reads; the hero headline never decodes | Delight, once per visit |
+| Section headings | decode: glyphs resolve left to right over 1100ms as the section arrives (owner review: 600ms read too fast); the real text sizes the box and is what assistive tech reads; the hero headline never decodes | Delight, once per visit |
 | Pointer glow | on hover-capable pointers the dot grid lights up in lime within 160px of the pointer and trails it; fades when the pointer leaves the window | Delight; the one ambient effect |
 
 **Never moves:** the hero headline beyond its 11-motion rise (it is the LCP), the secondary button fill, menu links (no stagger), anything looping. The pointer glow is the only ambient effect and it moves only with the pointer. Project images zoom on hover against Hallmark gate 11 by owner decision (12-motion-alive).
