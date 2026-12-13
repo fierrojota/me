@@ -16,6 +16,6 @@ qa_status: green
 qa_completed_at: 2026-12-12
 review_status: approved
 review_approved_at: 2026-12-12
-finish_status: pending
+finish_status: completed
 
-current_phase: finish
+current_phase: done

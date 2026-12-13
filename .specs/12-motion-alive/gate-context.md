@@ -24,3 +24,6 @@
 
 [REVIEW] approved 2026-12-12
   → 0 critical, 2 major, 5 minor; all fixed: Builder bottom row fades on desktop (no overflow during entrance), print shows unseen sections, glow re-places on re-entry, matchMedia stub in tests, armed only on the status line, tighter e2e, spec/DESIGN drift amended
+
+[FINISH] completed 2026-12-12
+  → docs, changelog, system spec entry; push to production next, live Lighthouse after deploy
