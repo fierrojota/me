@@ -58,8 +58,8 @@
   --on-tertiary-fixed-variant: #3a485b;
   --surface-variant: #2d3449;
 
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-sans: 'Geist Variable', 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono Fallback', ui-monospace, monospace;
 
   --headline-lg-font-family: var(--font-sans);
   --headline-lg-font-size: 32px;

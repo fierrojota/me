@@ -88,6 +88,7 @@ Not planned for v1 — mirrors dark mode tokens above (single-theme site).
 **Font families:**
 - Headings/body: `Geist` — clean, technical sans-serif; headlines use tight tracking and heavy weight
 - Labels/metadata/status codes: `JetBrains Mono` — evokes a coding environment, visually separates technical data from prose
+- Fallbacks: `Geist Fallback` (local Arial or its Linux metric twins, with `size-adjust` per weight and Geist's ascent and descent) and `JetBrains Mono Fallback` (local Courier New or its twins). Text first paints in them and does not reflow when the web fonts swap in; `apps/e2e/tests/font-fallback.spec.ts` guards it. Measured values live in `packages/ui/src/typography.css`
 
 **Scale:**
 

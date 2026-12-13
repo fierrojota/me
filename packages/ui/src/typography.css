@@ -1,6 +1,58 @@
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/jetbrains-mono';
 
+/*
+ * Metric-matched fallbacks. The web fonts swap in after first paint; without
+ * these, text first renders in system-ui / ui-monospace at different widths and
+ * reflows when the real font arrives (a layout shift on the hero headline and
+ * the nav). Arial (Liberation Sans and Arimo are metric-compatible on Linux),
+ * scaled per weight, and Courier New (Liberation Mono, Cousine) already match
+ * Geist and JetBrains Mono widths. size-adjust values were measured over the
+ * page's own text: Geist renders 1.1% wider than Arial at 400 and 1.5% narrower
+ * than Arial Bold at 600-700; JetBrains Mono matches Courier New to 0.02%.
+ * Ascent and descent overrides copy the web fonts' vertical metrics (Geist
+ * 100.5% / 29.5%, JetBrains Mono 102% / 30%, divided by size-adjust where set),
+ * so buttons and other line-height: normal boxes keep their height.
+ * Preloading the fonts instead was measured and rejected (see vite.config.ts).
+ */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  font-weight: 100 500;
+  size-adjust: 101.1%;
+  ascent-override: 99.41%;
+  descent-override: 29.18%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  font-weight: 600 900;
+  size-adjust: 98.5%;
+  ascent-override: 102.03%;
+  descent-override: 29.95%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('Cousine');
+  font-weight: 100 500;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New Bold'), local('CourierNewPS-BoldMT'), local('Liberation Mono Bold'), local('Cousine Bold');
+  font-weight: 600 900;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 .text-headline-lg {
   font-family: var(--headline-lg-font-family);
   font-size: var(--headline-lg-font-size);
