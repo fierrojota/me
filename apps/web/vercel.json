@@ -22,7 +22,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "/assets/(.*)",
+      "src": "/(assets|\\.well-known)/(.*)",
       "status": 404
     },
     {
