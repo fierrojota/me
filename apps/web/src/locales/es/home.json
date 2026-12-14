@@ -44,7 +44,7 @@
     },
     "jFlow": {
       "title": "J-FLOW",
-      "description": "Framework open source de Spec-Driven Development: un flujo con gates para MongoDB, NestJS, React y Flutter.",
+      "description": "Mi laboratorio de Spec-Driven Development: un flujo con gates para probar pruebas de concepto en MongoDB, NestJS, React y Flutter. Open source.",
       "imageAlt": "Key-art de j-flow — pipeline de spec-driven development."
     },
     "specKitFinanzas": {

@@ -18,7 +18,7 @@ I don't ship by vibes. Every feature begins as a written spec — problem, accep
   - [04 · Design polish](.specs/04-design-polish/)
 - **[Architecture & feature writeups](docs/)** — deeper dives per feature
 
-This is spec-driven development run with [**j-flow**](https://github.com/fierrojota/j-flow) — an open-source workflow I built for Claude Code — spec → build → QA gate → review, one feature at a time.
+This is spec-driven development run with [**j-flow**](https://github.com/fierrojota/j-flow) — my open-source lab for spec-driven development, built for Claude Code — spec → build → QA gate → review, one feature at a time.
 
 ## Stack
 
