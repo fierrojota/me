@@ -2,7 +2,7 @@
 
 > Source of truth for the current behavior of this domain.
 > Auto-updated by `/j-flow-finish`. Do not edit manually outside of a finish run.
-> Last updated: 2026-12-12 by feature `12-motion-alive`
+> Last updated: 2026-12-20 by feature `13-parallax-glass`
 
 ## Behaviors
 
@@ -496,3 +496,10 @@ pointer glow, with the reason (owner decision, 2026-12-12)
 **Overrides 11-motion's rejections (owner decision, 2026-12-12):** reveal-on-scroll for sections and zoom on project images now move; the pointer glow is the one ambient exception. Sections already on screen at load, or with JS off, are never hidden.
 
 <!-- next feature entries are appended above this line -->
+
+### 13-parallax-glass: Parallax backdrops and glass bento (2026-12-20)
+
+- Inicializar, Builder, Sistemas and Conectar each carry a decorative backdrop of three colour layers (`aria-hidden`, behind the content, ignoring the pointer) that drift at different speeds as the section crosses the viewport; the Builder photo drifts inside its frame. CSS scroll-driven animation only; reduced motion or no support leaves everything still.
+- Sistemas keeps its treemap bento; its five cards are glass (translucent fill, 16px blur, 16px radius, soft shadow, photo radius 10px) over a stronger lime / blue-grey / light-blue mesh. Hover lift is unchanged. Description text keeps 4.5:1.
+- Everything else on the site stays sharp-cornered and flat.
+- Sections still fit one viewport (P5), CLS 0, no horizontal scroll at 320px.

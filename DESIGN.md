@@ -131,18 +131,20 @@ Not planned for v1 — mirrors dark mode tokens above (single-theme site).
 
 ## Elevation & Depth
 
-**Tonal layering + high-contrast outlines** — no soft shadows, ever:
+**Tonal layering + high-contrast outlines** — no soft shadows, with one exception (the Featured Systems glass cards, below):
 
 - Surface 0 (background): `background` (`#0b1326`)
 - Surface 1 (cards/panels): `surface-container` (`#171f33`)
 - Borders: all elevated elements get a 1px border — `secondary-container` (`#3e495d`) standard, `primary-container` (`#bef264`) at reduced opacity for focused/active state
 - Depth reads through color-value shifts and crisp outlines only — flat, "tactical" look
 
+**Exception — glass (13-parallax-glass, 2026-12-20):** the Featured Systems cards are translucent glass over a gradient mesh: `surface-container` at 55% alpha, `backdrop-filter: blur(16px) saturate(150%)`, 1px border of `on-surface` at 16%, a 1px inner top highlight and a soft drop shadow. The mesh is three overlapping radial gradients (lime, `secondary`, `tertiary-container`, 26–38% alpha) that drift at different speeds on scroll. Fallback without `backdrop-filter`: fill at 92% alpha. Text on glass must keep 4.5:1.
+
 ---
 
 ## Shapes
 
-Strictly **sharp (0px radius)** — buttons, cards, inputs, containers all use right angles. No rounded corners anywhere; reinforces the brutalist, "constructed"/rigid tone.
+Strictly **sharp (0px radius)** — buttons, cards, inputs, containers all use right angles; reinforces the brutalist, "constructed"/rigid tone. One exception, by owner decision (13-parallax-glass): the Featured Systems glass cards use a 16px radius (their photo 10px), because glass reads through a rounded edge. Nothing else is rounded.
 
 ---
 
@@ -203,6 +205,8 @@ Settled in 11-motion with Emil Kowalski's skills (`find-animation-opportunities`
 | Project cards, hover | on hover-capable pointers the card lifts 4px (200ms) and its image scales to 1.04 inside its frame (400ms) | Feedback |
 | Section headings | decode: glyphs resolve left to right over 1100ms as the section arrives (owner review: 600ms read too fast); the real text sizes the box and is what assistive tech reads; the hero headline never decodes | Delight, once per visit |
 | Pointer glow | on hover-capable pointers the dot grid lights up in lime within 160px of the pointer and trails it; fades when the pointer leaves the window | Delight; the one ambient effect |
+
+**Parallax (13-parallax-glass):** Inicializar, Builder, Sistemas and Conectar each carry three colour layers behind the content that drift at different speeds as the section crosses the viewport (CSS scroll-driven animation, no JS), and the Builder photo drifts inside its frame. Reduced motion or no `animation-timeline` support: layers stay still.
 
 **Never moves:** the hero headline beyond its 11-motion rise (it is the LCP), the secondary button fill, menu links (no stagger), anything looping. The pointer glow is the only ambient effect and it moves only with the pointer. Project images zoom on hover against Hallmark gate 11 by owner decision (12-motion-alive).
 
