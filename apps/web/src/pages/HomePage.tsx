@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import './home.css';
+import './backdrop.css';
 import { Header } from '../components/home/Header';
 import { Hero } from '../components/home/Hero';
 import { Builder } from '../components/home/Builder';

@@ -5,7 +5,7 @@ export function Hero() {
   const { t } = useTranslation('home');
 
   return (
-    <Section id="init" className="hero">
+    <Section id="init" className="hero" backdrop>
       <h1 className="hero__headline text-headline-lg">
         {t('hero.headlinePrefix')} <span className="hero__highlight">{t('hero.headlineHighlight')}</span>
         {t('hero.headlineSuffix')}

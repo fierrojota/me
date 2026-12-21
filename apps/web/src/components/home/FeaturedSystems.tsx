@@ -53,7 +53,7 @@ export function FeaturedSystems() {
   const phase = useReveal(ref);
 
   return (
-    <Section id="featured-systems" className="featured-systems section--snap" ref={ref} reveal={phase}>
+    <Section id="featured-systems" className="featured-systems section--snap" ref={ref} reveal={phase} backdrop>
       <div className="featured-systems__heading">
         <div>
           <h2 className="text-headline-lg reveal reveal--lead">

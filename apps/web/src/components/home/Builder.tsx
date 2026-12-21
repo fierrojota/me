@@ -14,7 +14,7 @@ export function Builder() {
   const phase = useReveal(ref);
 
   return (
-    <Section id="the-builder" className="builder section--snap" ref={ref} reveal={phase}>
+    <Section id="the-builder" className="builder section--snap" ref={ref} reveal={phase} backdrop>
       <div className="builder__image-wrap reveal reveal--content">
         <img
           className="builder__image"

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TerminalText } from './TerminalText';
 import { useReveal } from '../../hooks/useReveal';
+import { Backdrop } from './Backdrop';
 
 export function Connect() {
   const { t } = useTranslation('home');
@@ -44,6 +45,7 @@ export function Connect() {
     // FeaturedSystems (Section's other 3 consumers) are untouched and keep
     // using the shared primitive exactly as before.
     <section id="connect" className="section connect section--snap" ref={sectionRef} data-reveal={phase}>
+      <Backdrop />
       <div className="container-max">
         <div className="connect__card">
           <h2 className="text-headline-lg reveal reveal--lead">

@@ -1,0 +1,127 @@
+/* Parallax backdrops and the glass bento on the home page.
+   Colour comes only from design tokens (mixed with transparent, never a hex).
+   The motion is CSS scroll-driven animation: no scroll listener, no JS, runs
+   on the compositor. Browsers without `animation-timeline` (and visitors with
+   reduced motion) just see the layers still, which is a finished design. */
+
+/* A stacking context per section, so the layers sit at z-index -1 above the
+   section's own background but under its content. */
+.section {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The sections are scroll containers on desktop (last-resort overflow), so the
+   wrapper clips what the parallax pushes out of bounds instead of letting it
+   create a scrollbar. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.backdrop__layer {
+  --tint: var(--primary-container);
+  --strength: 16%;
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--tint) var(--strength), transparent),
+    transparent
+  );
+}
+
+/* Where each section's three layers sit and what colour they are. The mesh
+   look comes from overlapping circles of unrelated hues. Percentages, so it
+   follows the section height on desktop and on the long phone layouts. */
+.hero .backdrop__layer:nth-child(1) { --tint: var(--primary-container); --strength: 14%; top: -30%; right: -15%; }
+.hero .backdrop__layer:nth-child(2) { --tint: var(--secondary); --strength: 12%; bottom: -40%; left: -20%; }
+.hero .backdrop__layer:nth-child(3) { display: none; }
+
+.builder .backdrop__layer:nth-child(1) { --tint: var(--secondary); --strength: 14%; top: -35%; left: -20%; }
+.builder .backdrop__layer:nth-child(2) { --tint: var(--primary-container); --strength: 10%; bottom: -35%; right: -15%; }
+.builder .backdrop__layer:nth-child(3) { display: none; }
+
+.connect .backdrop__layer:nth-child(1) { --tint: var(--primary-container); --strength: 13%; top: -20%; left: 15%; }
+.connect .backdrop__layer:nth-child(2) { --tint: var(--tertiary-container); --strength: 9%; bottom: -45%; right: -10%; }
+.connect .backdrop__layer:nth-child(3) { display: none; }
+
+/* Systems: the gradient mesh the glass cards sit on, so all three layers and
+   stronger colour. */
+.featured-systems .backdrop__layer:nth-child(1) { --tint: var(--primary-container); --strength: 38%; top: -25%; left: -15%; }
+.featured-systems .backdrop__layer:nth-child(2) { --tint: var(--secondary); --strength: 34%; top: 5%; right: -25%; }
+.featured-systems .backdrop__layer:nth-child(3) { --tint: var(--tertiary-container); --strength: 26%; bottom: -35%; left: 25%; }
+
+/* Glass cards. The one place the site rounds corners and casts a shadow:
+   DESIGN.md allows it here (13-parallax-glass), because glass reads through a
+   rounded edge, a soft shadow that separates it from the mesh, a hairline
+   border and a 1px inner top highlight. Everywhere else stays sharp and flat. */
+.featured-systems__grid .card {
+  --radius-glass: 16px;
+  border-radius: var(--radius-glass);
+  background: color-mix(in srgb, var(--surface-container) 55%, transparent);
+  border-color: color-mix(in srgb, var(--on-surface) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--on-surface) 14%, transparent),
+    0 12px 32px color-mix(in srgb, var(--surface-container-lowest) 60%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+/* The photo follows the card's corner so it does not poke out of it. */
+.featured-systems__grid .project-card__media {
+  border-radius: calc(var(--radius-glass) - 6px);
+}
+
+/* No backdrop-filter: nothing blurs, so the fill has to carry the contrast. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .featured-systems__grid .card {
+    background: color-mix(in srgb, var(--surface-container) 92%, transparent);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The section is the subject, so the timeline is the section crossing the
+       viewport; layers read it by name. (A plain `view()` on a layer would
+       resolve to the section itself, a scroll container on desktop that never
+       scrolls.) */
+    .section {
+      view-timeline: --section block;
+    }
+
+    /* Three speeds, one of them against the scroll: that difference between
+       layers is the parallax. */
+    .backdrop__layer {
+      animation: backdrop-drift linear both;
+      animation-timeline: --section;
+      animation-range: cover;
+    }
+
+    .backdrop__layer:nth-child(1) { --shift-y: 22vh; --shift-x: 4vw; }
+    .backdrop__layer:nth-child(2) { --shift-y: -12vh; --shift-x: -3vw; }
+    .backdrop__layer:nth-child(3) { --shift-y: 34vh; --shift-x: 2vw; }
+
+    @keyframes backdrop-drift {
+      from { transform: translate3d(var(--shift-x), var(--shift-y), 0); }
+      to { transform: translate3d(calc(var(--shift-x) * -1), calc(var(--shift-y) * -1), 0); }
+    }
+
+    /* The Builder photo moves inside its own frame: scaled up so the shift
+       never shows an edge (6% < the 7% the scale adds per side). */
+    .builder__image {
+      animation: image-drift linear both;
+      animation-timeline: --section;
+      animation-range: cover;
+    }
+
+    @keyframes image-drift {
+      from { transform: scale(1.14) translateY(6%); }
+      to { transform: scale(1.14) translateY(-6%); }
+    }
+  }
+}

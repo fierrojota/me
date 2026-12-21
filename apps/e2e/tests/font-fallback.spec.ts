@@ -13,7 +13,15 @@ const probes = [
 async function rects(page: Page) {
   // Let the one-time hero entrance settle first: its rise is a transform that
   // getBoundingClientRect includes.
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  // Only time-based ones: the scroll-driven parallax (13-parallax-glass) never finishes.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.timeline instanceof DocumentTimeline)
+        .map((a) => a.finished),
+    ),
+  );
   return page.evaluate(
     (selectors) =>
       selectors.map((s) => {

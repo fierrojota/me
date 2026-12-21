@@ -288,3 +288,14 @@ describe('HomePage', () => {
     });
   });
 });
+
+describe('HomePage backdrops (13-parallax-glass AC-1)', () => {
+  it('the four sections each carry one decorative backdrop', () => {
+    const { container } = renderHomePage();
+    for (const id of ['init', 'the-builder', 'featured-systems', 'connect']) {
+      const backdrops = container.querySelectorAll(`#${id} > .backdrop`);
+      expect(backdrops, id).toHaveLength(1);
+      expect(backdrops[0]).toHaveAttribute('aria-hidden', 'true');
+    }
+  });
+});
