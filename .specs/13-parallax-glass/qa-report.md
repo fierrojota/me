@@ -26,7 +26,15 @@ Gate: green
 ## Deviations
 - `font-fallback.spec.ts` (09/10) awaited `a.finished` of every animation; scroll-driven animations never finish, so it timed out. It now filters to `DocumentTimeline`.
 
-## Pending
-- Owner review of the look (intensity of the mesh, glass radius) and `/j-flow-review`.
-- Live Lighthouse after deploy: LCP and CLS must not move; mobile `backdrop-filter` cost is unmeasured on a real phone.
-- Firefox has no scroll-driven animations by default: static layers there (by design).
+## Manual (owner, 2026-12-20)
+
+Look approved as built: mesh intensity and glass radius unchanged.
+
+## Live (2026-12-21, after deploy of adbdb4f)
+
+Lighthouse mobile, clean Chrome (no extensions), 3 runs: performance 100, 100, 100; FCP and LCP 0.9s; TBT 40, 0, 0 ms; CLS 0. A report taken with browser extensions active scored 73 (TBT 1,620 ms), but its two ~900 ms long tasks came from a `chrome-extension://` script; the site's own were 152 ms and 60 ms.
+
+## Not covered
+
+- `backdrop-filter` cost on a real phone is unmeasured.
+- Firefox has no scroll-driven animations by default: static layers there, by design.

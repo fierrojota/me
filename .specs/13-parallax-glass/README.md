@@ -2,7 +2,8 @@
 
 **Slug:** 13-parallax-glass
 **Branch:** main (trunk-based)
-**PR:** none (solo repo)
+**PR:** none (solo repo, no pull requests)
+**Merged:** 2026-12-20 (commits c5756d2, adbdb4f)
 
 ## Summary
 

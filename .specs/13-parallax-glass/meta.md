@@ -14,7 +14,8 @@ build_status: completed
 build_completed_at: 2026-12-20
 qa_status: green
 qa_completed_at: 2026-12-20
-review_status: pending
-finish_status: pending
+review_status: approved
+review_approved_at: 2026-12-20
+finish_status: completed
 
-current_phase: review
+current_phase: done
